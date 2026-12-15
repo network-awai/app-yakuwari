@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-yakuwari-v1",
+  "ontologyApiName": "networkAwaiAppYakuwari",
+  "ontologySha256": "e6f782b71518f7798b43159111aff9ec5b9bc1d3a88fb588cf4d25c179766d79",
+  "ontologyMetadataSha256": "03884ea2865861e8e1c832c4deb49def006dcc711604781574743111635af0c8",
+  "sdkTreeSha256": "98233616baf17eb8f4003ced847fefe0a1a2ec8b7c2a824502454037163ea291",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "80b48103b23baa9cb11f2e5570b70f1c77d56f13328f4c1cae9bbaa19501aae9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "713d2a5eb17869a9d2c2c1afdd8e3c6af7a780bd531a92101d3bb81874132069"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "caaf2ea1d7dc0b954d6345521e790990e194e07914c86703a8159760cd4c1b60"
+    },
+    {
+      "path": "sdk/ontology/actions/assignOperatingRole.ts",
+      "sha256": "90697958802d322068737ae532393922c81452da6092c8419c1cdf74fcb9845e"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchTamakiEffect.ts",
+      "sha256": "5df25a2f6e209c91048bfec04be537257e96ffb07f1c3e059aa5e2c920c286ae"
+    },
+    {
+      "path": "sdk/ontology/actions/recordLoopEvidence.ts",
+      "sha256": "1e345d1118402752991b471d551609971a7914b5cbbb7b72c5a04c1191951f2b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBusiness.ts",
+      "sha256": "286d17b4df9f45b902a48a8de72817386417a454d9ae8f650c2a0732ca9f00d4"
+    },
+    {
+      "path": "sdk/ontology/actions/syncFleetCapacity.ts",
+      "sha256": "10598e37dc6b42a9a0e796e118d117e7f409cf8994767eff5e906d221232a951"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3ef3412d78f5c540d9c3921d8afecf8d54480d8486aa203f49b73fff4b2ea04a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "25eeb68aef4e47d438b96e6fd94ed34a2aeb8ebaf12a0bed59c8031f28a9ab6a"
+    },
+    {
+      "path": "sdk/ontology/objects/Business.ts",
+      "sha256": "97a4f3f0727d1bd045b97eecd9c31a8ae90f56a357d7da73ff62ef03d6eac852"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchEffect.ts",
+      "sha256": "465e3a942c9e552c47076c535be6c91c33566951fd55ca42d0355fb02139fa32"
+    },
+    {
+      "path": "sdk/ontology/objects/Fleet.ts",
+      "sha256": "35425c35dcadd354f18e630bc12e3c14da0f649e7631f737e8d436edbc943ee9"
+    },
+    {
+      "path": "sdk/ontology/objects/JournalEntry.ts",
+      "sha256": "5a468a6134c7055e041c47fce18135dcec2908e28772b6bb010408a77f34681a"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatingRole.ts",
+      "sha256": "4e39cf24f3f36f98d8430b643d47fa8d256c2d4c084802bdf9116c284a802b44"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkforceTemplate.ts",
+      "sha256": "e2eb7488dc7db79d41b23dc7e02adffba04703e616449694f10fbc86a0e36453"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

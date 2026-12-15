@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-yakuwari
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.yakuwarioperatingroles.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-yakuwari")
+  (:iri-base "https://itonami.cloud/ns/yakuwari-operating-roles#")
+
+  (class :yakuwari-operating-roles/Business
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/name :yakuwari-operating-roles/isicCode :yakuwari-operating-roles/domain :yakuwari-operating-roles/active])
+    (:invariant "Every business must have at least one operating role, and all roles must agree on the fleet capability ceiling.")
+    (:meaning "Invariant"))
+
+  (class :yakuwari-operating-roles/OperatingRole
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/roleName :yakuwari-operating-roles/capabilityCeiling :yakuwari-operating-roles/slotPosition :yakuwari-operating-roles/lastActivated])
+    (:invariant "A workforce template may only fill a declared gap in a business role set, never override an existing role.")
+    (:meaning "Invariant"))
+
+  (class :yakuwari-operating-roles/Fleet
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/globalWip :yakuwari-operating-roles/runnerPoolSize :yakuwari-operating-roles/capabilityCeiling :yakuwari-operating-roles/lastSynced])
+    (:invariant "Journal entries must follow the strict phase order: observe, evaluate, decide, act, record-evidence.")
+    (:meaning "Invariant"))
+
+  (class :yakuwari-operating-roles/WorkforceTemplate
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/templateName :yakuwari-operating-roles/cadenceInterval :yakuwari-operating-roles/capabilityLevel :yakuwari-operating-roles/shared])
+    (:invariant "No operating role's capability ceiling may exceed the global fleet capability ceiling.")
+    (:meaning "Invariant"))
+
+  (class :yakuwari-operating-roles/JournalEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/phase :yakuwari-operating-roles/evidence :yakuwari-operating-roles/timestamp :yakuwari-operating-roles/verified])
+    (:invariant "Journal entries are append-only; once recorded, they may be verified but never modified or deleted.")
+    (:meaning "Invariant"))
+
+  (class :yakuwari-operating-roles/DispatchEffect
+    (:extends [:kotoba/Resource])
+    (:implements [:yakuwari-operating-roles/DomainGovernedArtifact])
+    (:primary-key :yakuwari-operating-roles/entityId)
+    (:required [:yakuwari-operating-roles/entityId :yakuwari-operating-roles/effectType :yakuwari-operating-roles/targetTamaki :yakuwari-operating-roles/executed :yakuwari-operating-roles/dispatchedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An effect produced by the loop that maps to a tamaki invocation for execution."))
+
+  (relation :yakuwari-operating-roles/businessHasRole
+    (:from :yakuwari-operating-roles/Business)
+    (:to :yakuwari-operating-roles/OperatingRole)
+    (:foreign-key :yakuwari-operating-roles/entityId))
+
+  (relation :yakuwari-operating-roles/roleFillsTemplate
+    (:from :yakuwari-operating-roles/OperatingRole)
+    (:to :yakuwari-operating-roles/WorkforceTemplate)
+    (:foreign-key :yakuwari-operating-roles/entityId))
+
+  (relation :yakuwari-operating-roles/fleetGovernsBusiness
+    (:from :yakuwari-operating-roles/Fleet)
+    (:to :yakuwari-operating-roles/Business)
+    (:foreign-key :yakuwari-operating-roles/entityId))
+
+  (relation :yakuwari-operating-roles/businessProducesEntry
+    (:from :yakuwari-operating-roles/Business)
+    (:to :yakuwari-operating-roles/JournalEntry)
+    (:foreign-key :yakuwari-operating-roles/entityId))
+
+  (relation :yakuwari-operating-roles/entryYieldsEffect
+    (:from :yakuwari-operating-roles/JournalEntry)
+    (:to :yakuwari-operating-roles/DispatchEffect)
+    (:foreign-key :yakuwari-operating-roles/entityId))
+
+  (action :yakuwari-operating-roles/register-business
+    (:target :yakuwari-operating-roles/Business)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new business entity with its ISIC classification and domain."))
+
+  (action :yakuwari-operating-roles/assign-operating-role
+    (:target :yakuwari-operating-roles/OperatingRole)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an operating role to a business with a defined capability ceiling and slot position."))
+
+  (action :yakuwari-operating-roles/sync-fleet-capacity
+    (:target :yakuwari-operating-roles/Fleet)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronize the global WIP, runner pool, and capability ceiling across the fleet."))
+
+  (action :yakuwari-operating-roles/record-loop-evidence
+    (:target :yakuwari-operating-roles/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an evidence record to the journal from the observe-evaluate-decide-act loop."))
+
+  (action :yakuwari-operating-roles/dispatch-tamaki-effect
+    (:target :yakuwari-operating-roles/DispatchEffect)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and dispatch a tamaki invocation from a loop effect."))
+
+)

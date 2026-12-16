@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Business } from './Business.js';
 import type { JournalEntry } from './JournalEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,6 +18,7 @@ import type {
 
 export namespace DispatchEffect {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dispatchedAt'
     | 'effectType'
@@ -25,15 +27,24 @@ export namespace DispatchEffect {
     | 'executed'
     | 'executionMode'
     | 'governanceStatus'
-    | 'targetTamaki'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetBusinessId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceEntry: $SingleLinkAccessor<JournalEntry>;
+    readonly journalEntries: $SingleLinkAccessor<JournalEntry>;
+    readonly targetBusiness: Business.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +96,21 @@ export namespace DispatchEffect {
     /**
      *   property status: active
      *
-     *   display name: 'TargetTamaki'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetTamaki: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetBusinessId'
+     */
+    readonly targetBusinessId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface DispatchEffect extends $ObjectTypeDefinition {
     strictProps: DispatchEffect.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DispatchEffect';
-    description: 'An effect produced by the loop that maps to a tamaki invocation for execution.';
+    description: 'An effect produced by the dispatch phase, invoking tamaki actions on target businesses.';
     displayName: 'Dispatch Effect';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface DispatchEffect extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceEntry: $ObjectMetadata.Link<JournalEntry, false>;
+      journalEntries: $ObjectMetadata.Link<JournalEntry, false>;
+      targetBusiness: $ObjectMetadata.Link<Business, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +232,21 @@ export interface DispatchEffect extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetTamaki'
+       *   display name: 'OntologyVerificationState'
        */
-      targetTamaki: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetBusinessId'
+       */
+      targetBusinessId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

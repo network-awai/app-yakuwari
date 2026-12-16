@@ -17,6 +17,12 @@ export namespace registerBusiness {
       nullable: true;
       type: 'boolean';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -65,6 +71,24 @@ export namespace registerBusiness {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,10 +104,12 @@ export namespace registerBusiness {
   };
 
   /**
-   * Register a new business entity with its ISIC classification and domain.
+   * Registers a new business entity in the awai network with ISIC classification and domain assignment.
    */
   export interface Params {
     readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +127,12 @@ export namespace registerBusiness {
 
     readonly name: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +141,7 @@ export namespace registerBusiness {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new business entity with its ISIC classification and domain.
+     * Registers a new business entity in the awai network with ISIC classification and domain assignment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBusiness.Params,
@@ -124,13 +156,14 @@ export namespace registerBusiness {
 }
 
 /**
- * Register a new business entity with its ISIC classification and domain.
+ * Registers a new business entity in the awai network with ISIC classification and domain assignment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domain
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -139,13 +172,16 @@ export namespace registerBusiness {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} isicCode
  * @param {ActionParam.PrimitiveType<"string">} name
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerBusiness extends ActionDefinition<registerBusiness.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBusiness';
-    description: 'Register a new business entity with its ISIC classification and domain.';
+    description: 'Registers a new business entity in the awai network with ISIC classification and domain assignment.';
     displayName: 'Register Business';
     modifiedEntities: {
       Business: {

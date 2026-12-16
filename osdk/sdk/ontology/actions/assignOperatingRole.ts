@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignOperatingRole {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    assignedAt: {
+      displayName: 'AssignedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    autonomous: {
+      displayName: 'Autonomous';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capabilityCeiling: {
       displayName: 'CapabilityCeiling';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,11 +65,17 @@ export namespace assignOperatingRole {
       nullable: false;
       type: 'string';
     };
-    lastActivated: {
-      displayName: 'LastActivated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     roleName: {
       displayName: 'RoleName';
@@ -59,8 +83,8 @@ export namespace assignOperatingRole {
       nullable: false;
       type: 'string';
     };
-    slotPosition: {
-      displayName: 'SlotPosition';
+    slotIndex: {
+      displayName: 'SlotIndex';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,10 +104,16 @@ export namespace assignOperatingRole {
   };
 
   /**
-   * Assign an operating role to a business with a defined capability ceiling and slot position.
+   * Assigns an operating role to a business, setting slot index and capability ceiling.
    */
   export interface Params {
-    readonly capabilityCeiling: ActionParam.PrimitiveType<'integer'>;
+    readonly assignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly autonomous?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityCeiling: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +125,13 @@ export namespace assignOperatingRole {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastActivated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly roleName: ActionParam.PrimitiveType<'string'>;
 
-    readonly slotPosition: ActionParam.PrimitiveType<'integer'>;
+    readonly slotIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace assignOperatingRole {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an operating role to a business with a defined capability ceiling and slot position.
+     * Assigns an operating role to a business, setting slot index and capability ceiling.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignOperatingRole.Params,
@@ -124,28 +156,32 @@ export namespace assignOperatingRole {
 }
 
 /**
- * Assign an operating role to a business with a defined capability ceiling and slot position.
+ * Assigns an operating role to a business, setting slot index and capability ceiling.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capabilityCeiling
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assignedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [autonomous]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} capabilityCeiling
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} roleName
- * @param {ActionParam.PrimitiveType<"integer">} slotPosition
+ * @param {ActionParam.PrimitiveType<"integer">} slotIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignOperatingRole extends ActionDefinition<assignOperatingRole.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignOperatingRole';
-    description: 'Assign an operating role to a business with a defined capability ceiling and slot position.';
+    description: 'Assigns an operating role to a business, setting slot index and capability ceiling.';
     displayName: 'Assign Operating Role';
     modifiedEntities: {
       OperatingRole: {

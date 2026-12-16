@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for network-awai/app-yakuwari
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.yakuwarioperatingroles.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-yakuwari")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 16310)
+    (:md/sha256 "7b1bc9d2f19c3017faa772a607b83f0e6c77ea7eccd0dd6e5ae6d43ce0896505"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-j-cloud-itonami-sales-mailbox.md")
+    (:md/role :adr)
+    (:md/bytes 11423)
+    (:md/sha256 "afaaf6340ec460ca4ccc53d6db7da7a887e1189038f9fb82682eee4b3a73ed0b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "journal/README.md")
+    (:md/role :readme)
+    (:md/bytes 3472)
+    (:md/sha256 "4978ce25fb09bcc6c994de3e3760e22eb35f9defe0511b3af20c875d826117b8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "skills/itonami-bot-readiness/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 2253)
+    (:md/sha256 "8ea30ed697be5fdf2959876866f6c7abf080c10a0d9c112d90e6322f3e15a5dc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "skills/itonami-bot-readiness/references/readiness-contract.md")
+    (:md/role :doc)
+    (:md/bytes 2373)
+    (:md/sha256 "65069cb22872fe123757b7bce228e7d6cee4e91db9739b3afae8e5893791aa06"))
+
+)

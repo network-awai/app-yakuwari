@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchTamakiEffect {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,8 +65,20 @@ export namespace dispatchTamakiEffect {
       nullable: false;
       type: 'string';
     };
-    targetTamaki: {
-      displayName: 'TargetTamaki';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetBusinessId: {
+      displayName: 'TargetBusinessId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace dispatchTamakiEffect {
   };
 
   /**
-   * Create and dispatch a tamaki invocation from a loop effect.
+   * Creates and dispatches a tamaki invocation effect targeting a business.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -99,7 +119,11 @@ export namespace dispatchTamakiEffect {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetTamaki: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetBusinessId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace dispatchTamakiEffect {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create and dispatch a tamaki invocation from a loop effect.
+     * Creates and dispatches a tamaki invocation effect targeting a business.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchTamakiEffect.Params,
@@ -124,12 +148,13 @@ export namespace dispatchTamakiEffect {
 }
 
 /**
- * Create and dispatch a tamaki invocation from a loop effect.
+ * Creates and dispatches a tamaki invocation effect targeting a business.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"string">} effectType
@@ -138,14 +163,16 @@ export namespace dispatchTamakiEffect {
  * @param {ActionParam.PrimitiveType<"boolean">} executed
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} targetTamaki
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetBusinessId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchTamakiEffect extends ActionDefinition<dispatchTamakiEffect.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchTamakiEffect';
-    description: 'Create and dispatch a tamaki invocation from a loop effect.';
+    description: 'Creates and dispatches a tamaki invocation effect targeting a business.';
     displayName: 'Dispatch Tamaki Effect';
     modifiedEntities: {
       DispatchEffect: {

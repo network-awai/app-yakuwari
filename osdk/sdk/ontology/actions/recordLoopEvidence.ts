@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordLoopEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,8 +35,8 @@ export namespace recordLoopEvidence {
       nullable: false;
       type: 'string';
     };
-    evidence: {
-      displayName: 'Evidence';
+    evidenceDigest: {
+      displayName: 'EvidenceDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,17 +53,29 @@ export namespace recordLoopEvidence {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     phase: {
       displayName: 'Phase';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    timestamp: {
-      displayName: 'Timestamp';
+    recordedAt: {
+      displayName: 'RecordedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,42 +92,48 @@ export namespace recordLoopEvidence {
     verified: {
       displayName: 'Verified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
   };
 
   /**
-   * Append an evidence record to the journal from the observe-evaluate-decide-act loop.
+   * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidence: ActionParam.PrimitiveType<'string'>;
+    readonly evidenceDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly phase: ActionParam.PrimitiveType<'string'>;
 
-    readonly timestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly verified: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append an evidence record to the journal from the observe-evaluate-decide-act loop.
+     * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordLoopEvidence.Params,
@@ -124,28 +148,31 @@ export namespace recordLoopEvidence {
 }
 
 /**
- * Append an evidence record to the journal from the observe-evaluate-decide-act loop.
+ * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} evidence
+ * @param {ActionParam.PrimitiveType<"string">} evidenceDigest
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} phase
- * @param {ActionParam.PrimitiveType<"timestamp">} timestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verified]
+ * @param {ActionParam.PrimitiveType<"boolean">} verified
  */
 export interface recordLoopEvidence extends ActionDefinition<recordLoopEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordLoopEvidence';
-    description: 'Append an evidence record to the journal from the observe-evaluate-decide-act loop.';
+    description: 'Appends an evidence record to the journal from the observe-evaluate-decide-act loop.';
     displayName: 'Record Loop Evidence';
     modifiedEntities: {
       JournalEntry: {

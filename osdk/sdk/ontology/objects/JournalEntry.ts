@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Business } from './Business.js';
 import type { DispatchEffect } from './DispatchEffect.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +17,32 @@ import type {
 
 export namespace JournalEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidence'
+    | 'evidenceDigest'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'phase'
-    | 'timestamp'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verified';
 
   export interface Links {
-    readonly effects: DispatchEffect.ObjectSet;
-    readonly producingBusiness: $SingleLinkAccessor<Business>;
+    readonly recordedEffect: DispatchEffect.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +64,9 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Evidence'
+     *   display name: 'EvidenceDigest'
      */
-    readonly evidence: $PropType['string'] | undefined;
+    readonly evidenceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +82,27 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Phase'
      */
     readonly phase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'RecordedAt'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     strictProps: JournalEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JournalEntry';
-    description: 'An append-only evidence record produced by the observe-evaluate-decide-act loop.';
+    description: 'An append-only evidence record from the observe-evaluate-decide-act-record loop.';
     displayName: 'Journal Entry';
     icon: {
       type: 'blueprint';
@@ -141,19 +160,24 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      effects: $ObjectMetadata.Link<DispatchEffect, true>;
-      producingBusiness: $ObjectMetadata.Link<Business, false>;
+      recordedEffect: $ObjectMetadata.Link<DispatchEffect, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,9 +199,9 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Evidence'
+       *   display name: 'EvidenceDigest'
        */
-      evidence: $PropertyDef<'string', 'nullable', 'single'>;
+      evidenceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +217,27 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Phase'
        */
       phase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'RecordedAt'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

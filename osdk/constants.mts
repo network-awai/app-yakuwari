@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-yakuwari
 export const ONTOLOGY_NAMESPACE = "network.awai.yakuwarioperatingroles" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppYakuwari" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Yakuwari Operating Roles" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the operating roles, businesses, fleet capacity, and evidence loop of the awai network's business instances." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the operating roles of awai network businesses — role assignment, fleet capacity, dispatch effects, and append-only evidence journaling." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yakuwariOperatingRolesToRepositoryAnchor",
+    "fromObject": "Business",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yakuwariOperatingRolesToCanonicalParent",
+    "fromObject": "Business",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/yakuwari-operating-roles-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -20,9 +42,9 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "Business": "entityId",
   "OperatingRole": "entityId",
   "Fleet": "entityId",
-  "WorkforceTemplate": "entityId",
+  "DispatchEffect": "entityId",
   "JournalEntry": "entityId",
-  "DispatchEffect": "entityId"
+  "WorkforceTemplate": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-business": {
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "Fleet",
     "primaryKey": "entityId"
   },
-  "record-loop-evidence": {
-    "objectType": "JournalEntry",
-    "primaryKey": "entityId"
-  },
   "dispatch-tamaki-effect": {
     "objectType": "DispatchEffect",
+    "primaryKey": "entityId"
+  },
+  "record-loop-evidence": {
+    "objectType": "JournalEntry",
     "primaryKey": "entityId"
   }
 } as const;

@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncFleetCapacity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capabilityCeiling: {
       displayName: 'CapabilityCeiling';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,11 +47,11 @@ export namespace syncFleetCapacity {
       nullable: false;
       type: 'string';
     };
-    globalWip: {
-      displayName: 'GlobalWip';
+    globalWeight: {
+      displayName: 'GlobalWeight';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,17 +59,29 @@ export namespace syncFleetCapacity {
       nullable: false;
       type: 'string';
     };
-    lastSynced: {
-      displayName: 'LastSynced';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     runnerPoolSize: {
       displayName: 'RunnerPoolSize';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,13 +95,21 @@ export namespace syncFleetCapacity {
       nullable: false;
       type: 'string';
     };
+    wipLimit: {
+      displayName: 'WipLimit';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Synchronize the global WIP, runner pool, and capability ceiling across the fleet.
+   * Synchronizes global WIP limits, runner pool, and capability ceiling across the fleet.
    */
   export interface Params {
-    readonly capabilityCeiling: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityCeiling?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,23 +119,29 @@ export namespace syncFleetCapacity {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly globalWip: ActionParam.PrimitiveType<'integer'>;
+    readonly globalWeight: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSynced?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runnerPoolSize: ActionParam.PrimitiveType<'integer'>;
+
+    readonly syncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly wipLimit: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronize the global WIP, runner pool, and capability ceiling across the fleet.
+     * Synchronizes global WIP limits, runner pool, and capability ceiling across the fleet.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncFleetCapacity.Params,
@@ -124,28 +156,32 @@ export namespace syncFleetCapacity {
 }
 
 /**
- * Synchronize the global WIP, runner pool, and capability ceiling across the fleet.
+ * Synchronizes global WIP limits, runner pool, and capability ceiling across the fleet.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capabilityCeiling
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [capabilityCeiling]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} globalWip
+ * @param {ActionParam.PrimitiveType<"double">} globalWeight
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSynced]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} runnerPoolSize
+ * @param {ActionParam.PrimitiveType<"timestamp">} [syncedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} wipLimit
  */
 export interface syncFleetCapacity extends ActionDefinition<syncFleetCapacity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncFleetCapacity';
-    description: 'Synchronize the global WIP, runner pool, and capability ceiling across the fleet.';
+    description: 'Synchronizes global WIP limits, runner pool, and capability ceiling across the fleet.';
     displayName: 'Sync Fleet Capacity';
     modifiedEntities: {
       Fleet: {

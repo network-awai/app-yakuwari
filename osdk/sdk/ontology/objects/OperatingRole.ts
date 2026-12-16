@@ -18,30 +18,53 @@ import type {
 
 export namespace OperatingRole {
   export type PropertyKeys =
+    | 'assignedAt'
+    | 'autonomous'
+    | 'canonicalTargetId'
     | 'capabilityCeiling'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActivated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'roleName'
-    | 'slotPosition'
+    | 'slotIndex'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly business: $SingleLinkAccessor<Business>;
-    readonly filledBy: WorkforceTemplate.ObjectSet;
+    readonly assignedBusiness: Business.ObjectSet;
+    readonly fillingTemplates: $SingleLinkAccessor<WorkforceTemplate>;
+    readonly parentBusiness: $SingleLinkAccessor<Business>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AssignedAt'
+     */
+    readonly assignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Autonomous'
+     */
+    readonly autonomous: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CapabilityCeiling'
      */
-    readonly capabilityCeiling: $PropType['integer'] | undefined;
+    readonly capabilityCeiling: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +98,15 @@ export namespace OperatingRole {
     /**
      *   property status: active
      *
-     *   display name: 'LastActivated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActivated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +116,9 @@ export namespace OperatingRole {
     /**
      *   property status: active
      *
-     *   display name: 'SlotPosition'
+     *   display name: 'SlotIndex'
      */
-    readonly slotPosition: $PropType['integer'] | undefined;
+    readonly slotIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +161,7 @@ export interface OperatingRole extends $ObjectTypeDefinition {
     strictProps: OperatingRole.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatingRole';
-    description: 'An operating role assigned to a business, defining what it may do alone and which slot it occupies.';
+    description: 'An operating role assigned to a business, defining what it may do alone and which slot it occupies in the loop.';
     displayName: 'Operating Role';
     icon: {
       type: 'blueprint';
@@ -141,14 +170,15 @@ export interface OperatingRole extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      business: $ObjectMetadata.Link<Business, false>;
-      filledBy: $ObjectMetadata.Link<WorkforceTemplate, true>;
+      assignedBusiness: $ObjectMetadata.Link<Business, true>;
+      fillingTemplates: $ObjectMetadata.Link<WorkforceTemplate, false>;
+      parentBusiness: $ObjectMetadata.Link<Business, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +187,27 @@ export interface OperatingRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AssignedAt'
+       */
+      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Autonomous'
+       */
+      autonomous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CapabilityCeiling'
        */
-      capabilityCeiling: $PropertyDef<'integer', 'nullable', 'single'>;
+      capabilityCeiling: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +241,15 @@ export interface OperatingRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActivated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActivated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +259,9 @@ export interface OperatingRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SlotPosition'
+       *   display name: 'SlotIndex'
        */
-      slotPosition: $PropertyDef<'integer', 'nullable', 'single'>;
+      slotIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

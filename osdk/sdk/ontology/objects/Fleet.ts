@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Business } from './Business.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +16,37 @@ import type {
 
 export namespace Fleet {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capabilityCeiling'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'globalWip'
+    | 'globalWeight'
     | 'governanceStatus'
-    | 'lastSynced'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runnerPoolSize'
+    | 'syncedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wipLimit';
 
-  export interface Links {
-    readonly governedBusinesses: Business.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CapabilityCeiling'
      */
-    readonly capabilityCeiling: $PropType['integer'] | undefined;
+    readonly capabilityCeiling: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +74,9 @@ export namespace Fleet {
     /**
      *   property status: active
      *
-     *   display name: 'GlobalWip'
+     *   display name: 'GlobalWeight'
      */
-    readonly globalWip: $PropType['integer'] | undefined;
+    readonly globalWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +86,27 @@ export namespace Fleet {
     /**
      *   property status: active
      *
-     *   display name: 'LastSynced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSynced: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RunnerPoolSize'
      */
     readonly runnerPoolSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncedAt'
+     */
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +119,12 @@ export namespace Fleet {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WipLimit'
+     */
+    readonly wipLimit: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +155,7 @@ export interface Fleet extends $ObjectTypeDefinition {
     strictProps: Fleet.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Fleet';
-    description: 'Global work-in-progress, runner pool, weights, and capability ceiling for the entire awai network.';
+    description: 'Global fleet state tracking WIP limits, runner pool, weights, and capability ceiling across all businesses.';
     displayName: 'Fleet';
     icon: {
       type: 'blueprint';
@@ -139,14 +164,12 @@ export interface Fleet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      governedBusinesses: $ObjectMetadata.Link<Business, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -154,9 +177,15 @@ export interface Fleet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CapabilityCeiling'
        */
-      capabilityCeiling: $PropertyDef<'integer', 'nullable', 'single'>;
+      capabilityCeiling: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +213,9 @@ export interface Fleet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GlobalWip'
+       *   display name: 'GlobalWeight'
        */
-      globalWip: $PropertyDef<'integer', 'nullable', 'single'>;
+      globalWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +225,27 @@ export interface Fleet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSynced'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSynced: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RunnerPoolSize'
        */
       runnerPoolSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncedAt'
+       */
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +258,12 @@ export interface Fleet extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WipLimit'
+       */
+      wipLimit: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.Fleet';
     status: 'ACTIVE';

@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-operating-role": {
       "apiName": "assign-operating-role",
-      "description": "Assign an operating role to a business with a defined capability ceiling and slot position.",
+      "description": "Assigns an operating role to a business, setting slot index and capability ceiling.",
       "displayName": "Assign Operating Role",
       "operations": [
         {
@@ -11,9 +11,36 @@
         }
       ],
       "parameters": {
+        "assignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AssignedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "autonomous": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Autonomous",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capabilityCeiling": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "CapabilityCeiling",
@@ -109,12 +136,21 @@
             }
           }
         },
-        "lastActivated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastActivated",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -127,12 +163,12 @@
           "required": true,
           "typeClasses": []
         },
-        "slotPosition": {
+        "slotIndex": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SlotPosition",
+          "displayName": "SlotIndex",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "dispatch-tamaki-effect": {
       "apiName": "dispatch-tamaki-effect",
-      "description": "Create and dispatch a tamaki invocation from a loop effect.",
+      "description": "Creates and dispatches a tamaki invocation effect targeting a business.",
       "displayName": "Dispatch Tamaki Effect",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,12 +330,30 @@
             }
           }
         },
-        "targetTamaki": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetTamaki",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetBusinessId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetBusinessId",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +381,7 @@
     },
     "record-loop-evidence": {
       "apiName": "record-loop-evidence",
-      "description": "Append an evidence record to the journal from the observe-evaluate-decide-act loop.",
+      "description": "Appends an evidence record to the journal from the observe-evaluate-decide-act loop.",
       "displayName": "Record Loop Evidence",
       "operations": [
         {
@@ -327,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,12 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "evidence": {
+        "evidenceDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Evidence",
+          "displayName": "EvidenceDigest",
           "required": true,
           "typeClasses": []
         },
@@ -425,6 +497,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "phase": {
           "dataType": {
             "type": "string"
@@ -434,13 +515,22 @@
           "required": true,
           "typeClasses": []
         },
-        "timestamp": {
+        "recordedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "Timestamp",
-          "required": true,
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -467,7 +557,7 @@
           },
           "description": "",
           "displayName": "Verified",
-          "required": false,
+          "required": true,
           "typeClasses": []
         }
       },
@@ -476,7 +566,7 @@
     },
     "register-business": {
       "apiName": "register-business",
-      "description": "Register a new business entity with its ISIC classification and domain.",
+      "description": "Registers a new business entity in the awai network with ISIC classification and domain assignment.",
       "displayName": "Register Business",
       "operations": [
         {
@@ -491,6 +581,15 @@
           },
           "description": "",
           "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -610,6 +709,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -634,7 +760,7 @@
     },
     "sync-fleet-capacity": {
       "apiName": "sync-fleet-capacity",
-      "description": "Synchronize the global WIP, runner pool, and capability ceiling across the fleet.",
+      "description": "Synchronizes global WIP limits, runner pool, and capability ceiling across the fleet.",
       "displayName": "Sync Fleet Capacity",
       "operations": [
         {
@@ -643,13 +769,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capabilityCeiling": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "CapabilityCeiling",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -706,12 +841,12 @@
             }
           }
         },
-        "globalWip": {
+        "globalWeight": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GlobalWip",
+          "displayName": "GlobalWeight",
           "required": true,
           "typeClasses": []
         },
@@ -750,12 +885,21 @@
             }
           }
         },
-        "lastSynced": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastSynced",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -766,6 +910,15 @@
           "description": "",
           "displayName": "RunnerPoolSize",
           "required": true,
+          "typeClasses": []
+        },
+        "syncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SyncedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -785,6 +938,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wipLimit": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WipLimit",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.sync-fleet-capacity",
@@ -793,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-yakuwari under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Business": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,28 +1066,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "roles",
+          "apiName": "operatingRoles",
           "cardinality": "MANY",
-          "displayName": "roles",
-          "linkTypeRid": "ri.Business.business-has-role.OperatingRole",
+          "displayName": "operatingRoles",
+          "linkTypeRid": "ri.Business.business-has-operating-role.OperatingRole",
           "objectTypeApiName": "OperatingRole",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingFleet",
+          "apiName": "assignedRoles",
           "cardinality": "ONE",
-          "displayName": "governingFleet",
+          "displayName": "assignedRoles",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Fleet.fleet-governs-business.Business",
-          "objectTypeApiName": "Fleet",
+          "linkTypeRid": "ri.OperatingRole.operating-role-assigned-to-business.Business",
+          "objectTypeApiName": "OperatingRole",
           "status": "ACTIVE"
         },
         {
-          "apiName": "journalEntries",
-          "cardinality": "MANY",
-          "displayName": "journalEntries",
-          "linkTypeRid": "ri.Business.business-produces-entry.JournalEntry",
-          "objectTypeApiName": "JournalEntry",
+          "apiName": "dispatchEffects",
+          "cardinality": "ONE",
+          "displayName": "dispatchEffects",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DispatchEffect.dispatch-effect-targets-business.Business",
+          "objectTypeApiName": "DispatchEffect",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yakuwari-operating-roles-to-repository-anchor.Business",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yakuwari-operating-roles-to-canonical-parent.Business",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -941,7 +1114,7 @@
         "aliases": [],
         "apiName": "Business",
         "datasources": [],
-        "description": "A business entity in the awai network with a defined role set and declared capability gaps.",
+        "description": "A registered business entity within the awai network, carrying its role set and declared capability gaps.",
         "displayName": "Business",
         "icon": {
           "color": "#2D72D2",
@@ -957,6 +1130,18 @@
             },
             "displayName": "Active",
             "rid": "ri.Business.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Business.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1059,6 +1244,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Business.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.Business.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Business.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1093,7 +1314,7 @@
     "DispatchEffect": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1102,11 +1323,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceEntry",
+          "apiName": "targetBusiness",
+          "cardinality": "MANY",
+          "displayName": "targetBusiness",
+          "linkTypeRid": "ri.DispatchEffect.dispatch-effect-targets-business.Business",
+          "objectTypeApiName": "Business",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "journalEntries",
           "cardinality": "ONE",
-          "displayName": "sourceEntry",
+          "displayName": "journalEntries",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JournalEntry.entry-yields-effect.DispatchEffect",
+          "linkTypeRid": "ri.JournalEntry.journal-entry-records-dispatch.DispatchEffect",
           "objectTypeApiName": "JournalEntry",
           "status": "ACTIVE"
         }
@@ -1115,7 +1344,7 @@
         "aliases": [],
         "apiName": "DispatchEffect",
         "datasources": [],
-        "description": "An effect produced by the loop that maps to a tamaki invocation for execution.",
+        "description": "An effect produced by the dispatch phase, invoking tamaki actions on target businesses.",
         "displayName": "Dispatch Effect",
         "icon": {
           "color": "#2D72D2",
@@ -1125,6 +1354,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispatchEffect.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1221,12 +1462,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetTamaki": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetTamaki",
-            "rid": "ri.DispatchEffect.targetTamaki",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispatchEffect.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispatchEffect.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetBusinessId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetBusinessId",
+            "rid": "ri.DispatchEffect.targetBusinessId",
             "status": {
               "type": "active"
             },
@@ -1267,28 +1532,19 @@
     "Fleet": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "governedBusinesses",
-          "cardinality": "MANY",
-          "displayName": "governedBusinesses",
-          "linkTypeRid": "ri.Fleet.fleet-governs-business.Business",
-          "objectTypeApiName": "Business",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "Fleet",
         "datasources": [],
-        "description": "Global work-in-progress, runner pool, weights, and capability ceiling for the entire awai network.",
+        "description": "Global fleet state tracking WIP limits, runner pool, weights, and capability ceiling across all businesses.",
         "displayName": "Fleet",
         "icon": {
           "color": "#2D72D2",
@@ -1298,9 +1554,21 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Fleet.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capabilityCeiling": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "CapabilityCeiling",
             "rid": "ri.Fleet.capabilityCeiling",
@@ -1358,12 +1626,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "globalWip": {
+          "globalWeight": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "GlobalWip",
-            "rid": "ri.Fleet.globalWip",
+            "displayName": "GlobalWeight",
+            "rid": "ri.Fleet.globalWeight",
             "status": {
               "type": "active"
             },
@@ -1382,12 +1650,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSynced": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastSynced",
-            "rid": "ri.Fleet.lastSynced",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Fleet.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Fleet.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1400,6 +1680,18 @@
             },
             "displayName": "RunnerPoolSize",
             "rid": "ri.Fleet.runnerPoolSize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SyncedAt",
+            "rid": "ri.Fleet.syncedAt",
             "status": {
               "type": "active"
             },
@@ -1429,6 +1721,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wipLimit": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WipLimit",
+            "rid": "ri.Fleet.wipLimit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Fleet",
@@ -1440,7 +1744,7 @@
     "JournalEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1449,19 +1753,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingBusiness",
-          "cardinality": "ONE",
-          "displayName": "producingBusiness",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Business.business-produces-entry.JournalEntry",
-          "objectTypeApiName": "Business",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "effects",
+          "apiName": "recordedEffect",
           "cardinality": "MANY",
-          "displayName": "effects",
-          "linkTypeRid": "ri.JournalEntry.entry-yields-effect.DispatchEffect",
+          "displayName": "recordedEffect",
+          "linkTypeRid": "ri.JournalEntry.journal-entry-records-dispatch.DispatchEffect",
           "objectTypeApiName": "DispatchEffect",
           "status": "ACTIVE"
         }
@@ -1470,7 +1765,7 @@
         "aliases": [],
         "apiName": "JournalEntry",
         "datasources": [],
-        "description": "An append-only evidence record produced by the observe-evaluate-decide-act loop.",
+        "description": "An append-only evidence record from the observe-evaluate-decide-act-record loop.",
         "displayName": "Journal Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1480,6 +1775,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JournalEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1516,12 +1823,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidence": {
+          "evidenceDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Evidence",
-            "rid": "ri.JournalEntry.evidence",
+            "displayName": "EvidenceDigest",
+            "rid": "ri.JournalEntry.evidenceDigest",
             "status": {
               "type": "active"
             },
@@ -1552,6 +1859,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JournalEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "phase": {
             "dataType": {
               "type": "string"
@@ -1564,12 +1883,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timestamp": {
+          "recordedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Timestamp",
-            "rid": "ri.JournalEntry.timestamp",
+            "displayName": "RecordedAt",
+            "rid": "ri.JournalEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JournalEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1622,7 +1953,7 @@
     "OperatingRole": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1631,19 +1962,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "business",
+          "apiName": "parentBusiness",
           "cardinality": "ONE",
-          "displayName": "business",
+          "displayName": "parentBusiness",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Business.business-has-role.OperatingRole",
+          "linkTypeRid": "ri.Business.business-has-operating-role.OperatingRole",
           "objectTypeApiName": "Business",
           "status": "ACTIVE"
         },
         {
-          "apiName": "filledBy",
+          "apiName": "assignedBusiness",
           "cardinality": "MANY",
-          "displayName": "filledBy",
-          "linkTypeRid": "ri.OperatingRole.role-fills-template.WorkforceTemplate",
+          "displayName": "assignedBusiness",
+          "linkTypeRid": "ri.OperatingRole.operating-role-assigned-to-business.Business",
+          "objectTypeApiName": "Business",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "fillingTemplates",
+          "cardinality": "ONE",
+          "displayName": "fillingTemplates",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WorkforceTemplate.workforce-template-fills-role-gap.OperatingRole",
           "objectTypeApiName": "WorkforceTemplate",
           "status": "ACTIVE"
         }
@@ -1652,7 +1992,7 @@
         "aliases": [],
         "apiName": "OperatingRole",
         "datasources": [],
-        "description": "An operating role assigned to a business, defining what it may do alone and which slot it occupies.",
+        "description": "An operating role assigned to a business, defining what it may do alone and which slot it occupies in the loop.",
         "displayName": "Operating Role",
         "icon": {
           "color": "#2D72D2",
@@ -1662,9 +2002,45 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "assignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AssignedAt",
+            "rid": "ri.OperatingRole.assignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "autonomous": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Autonomous",
+            "rid": "ri.OperatingRole.autonomous",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatingRole.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capabilityCeiling": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "CapabilityCeiling",
             "rid": "ri.OperatingRole.capabilityCeiling",
@@ -1734,12 +2110,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActivated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastActivated",
-            "rid": "ri.OperatingRole.lastActivated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatingRole.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatingRole.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1758,12 +2146,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "slotPosition": {
+          "slotIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SlotPosition",
-            "rid": "ri.OperatingRole.slotPosition",
+            "displayName": "SlotIndex",
+            "rid": "ri.OperatingRole.slotIndex",
             "status": {
               "type": "active"
             },
@@ -1804,7 +2192,7 @@
     "WorkforceTemplate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1813,11 +2201,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "fillingRoles",
-          "cardinality": "ONE",
-          "displayName": "fillingRoles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OperatingRole.role-fills-template.WorkforceTemplate",
+          "apiName": "filledRole",
+          "cardinality": "MANY",
+          "displayName": "filledRole",
+          "linkTypeRid": "ri.WorkforceTemplate.workforce-template-fills-role-gap.OperatingRole",
           "objectTypeApiName": "OperatingRole",
           "status": "ACTIVE"
         }
@@ -1826,7 +2213,7 @@
         "aliases": [],
         "apiName": "WorkforceTemplate",
         "datasources": [],
-        "description": "A shared job, cadence, or capability template used to fill declared gaps in business roles.",
+        "description": "A shared job/cadence/capability template used to fill declared gaps in business role sets.",
         "displayName": "Workforce Template",
         "icon": {
           "color": "#2D72D2",
@@ -1848,12 +2235,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capabilityLevel": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapabilityLevel",
-            "rid": "ri.WorkforceTemplate.capabilityLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkforceTemplate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapabilityWeight",
+            "rid": "ri.WorkforceTemplate.capabilityWeight",
             "status": {
               "type": "active"
             },
@@ -1866,6 +2265,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.WorkforceTemplate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedFrom",
+            "rid": "ri.WorkforceTemplate.createdFrom",
             "status": {
               "type": "active"
             },
@@ -1920,12 +2331,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shared": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkforceTemplate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkforceTemplate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reusable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Shared",
-            "rid": "ri.WorkforceTemplate.shared",
+            "displayName": "Reusable",
+            "rid": "ri.WorkforceTemplate.reusable",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2409,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yakuwariOperatingRolesGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yakuwariOperatingRolesGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yakuwari-operating-roles-to-repository-anchor.Business",
+          "objectTypeApiName": "Business",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yakuwariOperatingRolesDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yakuwariOperatingRolesDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yakuwari-operating-roles-to-canonical-parent.Business",
+          "objectTypeApiName": "Business",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppYakuwari",
-    "description": "Ontology for the operating roles, businesses, fleet capacity, and evidence loop of the awai network's business instances.",
+    "description": "Ontology for the operating roles of awai network businesses — role assignment, fleet capacity, dispatch effects, and append-only evidence journaling.",
     "displayName": "Yakuwari Operating Roles",
     "rid": "ri.ontology.main.ontology.network-awai-app-yakuwari-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -18,19 +18,23 @@ import type {
 export namespace WorkforceTemplate {
   export type PropertyKeys =
     | 'cadenceInterval'
-    | 'capabilityLevel'
+    | 'canonicalTargetId'
+    | 'capabilityWeight'
     | 'createdAt'
+    | 'createdFrom'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'shared'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reusable'
     | 'templateName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fillingRoles: $SingleLinkAccessor<OperatingRole>;
+    readonly filledRole: OperatingRole.ObjectSet;
   }
 
   export interface Props {
@@ -43,15 +47,27 @@ export namespace WorkforceTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityWeight'
+     */
+    readonly capabilityWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedFrom'
+     */
+    readonly createdFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +95,21 @@ export namespace WorkforceTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'Shared'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shared: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Reusable'
+     */
+    readonly reusable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface WorkforceTemplate extends $ObjectTypeDefinition {
     strictProps: WorkforceTemplate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkforceTemplate';
-    description: 'A shared job, cadence, or capability template used to fill declared gaps in business roles.';
+    description: 'A shared job/cadence/capability template used to fill declared gaps in business role sets.';
     displayName: 'Workforce Template';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface WorkforceTemplate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fillingRoles: $ObjectMetadata.Link<OperatingRole, false>;
+      filledRole: $ObjectMetadata.Link<OperatingRole, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +188,27 @@ export interface WorkforceTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityWeight'
+       */
+      capabilityWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedFrom'
+       */
+      createdFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +236,21 @@ export interface WorkforceTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Shared'
+       *   display name: 'OntologyVerificationState'
        */
-      shared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Reusable'
+       */
+      reusable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

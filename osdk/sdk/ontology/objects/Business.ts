@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OperatingRole } from './OperatingRole.js';
-import type { Fleet } from './Fleet.js';
-import type { JournalEntry } from './JournalEntry.js';
+import type { DispatchEffect } from './DispatchEffect.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +21,7 @@ import type {
 export namespace Business {
   export type PropertyKeys =
     | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domain'
     | 'egressPermitted'
@@ -28,13 +30,18 @@ export namespace Business {
     | 'governanceStatus'
     | 'isicCode'
     | 'name'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingFleet: $SingleLinkAccessor<Fleet>;
-    readonly journalEntries: JournalEntry.ObjectSet;
-    readonly roles: OperatingRole.ObjectSet;
+    readonly assignedRoles: $SingleLinkAccessor<OperatingRole>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dispatchEffects: $SingleLinkAccessor<DispatchEffect>;
+    readonly operatingRoles: OperatingRole.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -44,6 +51,12 @@ export namespace Business {
      *   display name: 'Active'
      */
     readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +108,24 @@ export namespace Business {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -134,7 +165,7 @@ export interface Business extends $ObjectTypeDefinition {
     strictProps: Business.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Business';
-    description: 'A business entity in the awai network with a defined role set and declared capability gaps.';
+    description: 'A registered business entity within the awai network, carrying its role set and declared capability gaps.';
     displayName: 'Business';
     icon: {
       type: 'blueprint';
@@ -143,15 +174,17 @@ export interface Business extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingFleet: $ObjectMetadata.Link<Fleet, false>;
-      journalEntries: $ObjectMetadata.Link<JournalEntry, true>;
-      roles: $ObjectMetadata.Link<OperatingRole, true>;
+      assignedRoles: $ObjectMetadata.Link<OperatingRole, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dispatchEffects: $ObjectMetadata.Link<DispatchEffect, false>;
+      operatingRoles: $ObjectMetadata.Link<OperatingRole, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,6 +196,12 @@ export interface Business extends $ObjectTypeDefinition {
        *   display name: 'Active'
        */
       active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +250,24 @@ export interface Business extends $ObjectTypeDefinition {
        *   display name: 'Name'
        */
       name: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

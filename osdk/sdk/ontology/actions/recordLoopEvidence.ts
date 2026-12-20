@@ -53,11 +53,41 @@ export namespace recordLoopEvidence {
       nullable: false;
       type: 'string';
     };
+    homophilyDiscount: {
+      displayName: 'HomophilyDiscount';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    lockInExitBarrier: {
+      displayName: 'LockInExitBarrier';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    monitorCost: {
+      displayName: 'MonitorCost';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    networkEffectPolicyRef: {
+      displayName: 'NetworkEffectPolicyRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ontologyVerificationState: {
       displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    paidReferralBounty: {
+      displayName: 'PaidReferralBounty';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     phase: {
       displayName: 'Phase';
@@ -98,7 +128,7 @@ export namespace recordLoopEvidence {
   };
 
   /**
-   * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
+   * Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.
    */
   export interface Params {
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
@@ -115,7 +145,17 @@ export namespace recordLoopEvidence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly homophilyDiscount?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly lockInExitBarrier?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly monitorCost?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly networkEffectPolicyRef?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly paidReferralBounty?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly phase: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +173,7 @@ export namespace recordLoopEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
+     * Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordLoopEvidence.Params,
@@ -148,7 +188,7 @@ export namespace recordLoopEvidence {
 }
 
 /**
- * Appends an evidence record to the journal from the observe-evaluate-decide-act loop.
+ * Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -161,7 +201,12 @@ export namespace recordLoopEvidence {
  * @param {ActionParam.PrimitiveType<"string">} evidenceDigest
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} [homophilyDiscount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [lockInExitBarrier]
+ * @param {ActionParam.PrimitiveType<"double">} [monitorCost]
+ * @param {ActionParam.PrimitiveType<"string">} [networkEffectPolicyRef]
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [paidReferralBounty]
  * @param {ActionParam.PrimitiveType<"string">} phase
  * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
@@ -172,7 +217,7 @@ export namespace recordLoopEvidence {
 export interface recordLoopEvidence extends ActionDefinition<recordLoopEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordLoopEvidence';
-    description: 'Appends an evidence record to the journal from the observe-evaluate-decide-act loop.';
+    description: 'Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.';
     displayName: 'Record Loop Evidence';
     modifiedEntities: {
       JournalEntry: {

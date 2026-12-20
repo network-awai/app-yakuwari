@@ -30,12 +30,22 @@
 ;; good as the legs the fleet can run for it.
 ;;
 ;; dougaka.gftd.ai was still dark on 2026-08-19 (curl exit 000). The steward
+;; AWAI-4555 (Wave 3, AWAI-4546): every work steward below binds growth and
+;; support to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref — embedded in the work's existing
+;; activity, outcome-aligned value sharing with verification cost < 0.20,
+;; zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200),
+;; zero G8 population ranking (ADR-2611071400). The ref and the objective
+;; sentence are policy references only (Data != Authority): each steward's
+;; :capabilities are unchanged (:voice-required publish, :approval-required
+;; integrate/deploy) and nothing here grants spend, send or publish authority.
 ;; keeps restoration as its first bounded outcome; the planner and qa do not
 ;; wait on it — the publish surface is aozora.app/videos, not that host.
 
 [{:yakuwari/id :dougaka/episode-planner
   :yakuwari/business :dougaka
   :yakuwari/project "cloud-itonami/ai-gftd-dougaka-actor"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Turn ONE open topic into ONE design file the nightly loop can render.
 
@@ -74,6 +84,7 @@
  {:yakuwari/id :dougaka/qa
   :yakuwari/business :dougaka
   :yakuwari/project "cloud-itonami/ai-gftd-dougaka-actor"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Try to falsify that the next design the loop will render is inside the
    DougakaGovernor's bounds, before the loop spends a night on it.
@@ -108,6 +119,7 @@
  {:yakuwari/id :dougaka/work-catalog
   :yakuwari/business :dougaka
   :yakuwari/project "cloud-itonami/ai-gftd-dougaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Get dougaka to the point where it HAS works, then say what they are. Two
    bounded outcomes in order; the second does not start before the first lands.

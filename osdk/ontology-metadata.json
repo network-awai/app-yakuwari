@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-operating-role": {
       "apiName": "assign-operating-role",
-      "description": "Assigns an operating role to a business, setting slot index and capability ceiling.",
+      "description": "Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.",
       "displayName": "Assign Operating Role",
       "operations": [
         {
@@ -136,12 +136,57 @@
             }
           }
         },
+        "homophilyDiscount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HomophilyDiscount",
+          "required": false,
+          "typeClasses": []
+        },
+        "lockInExitBarrier": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "LockInExitBarrier",
+          "required": false,
+          "typeClasses": []
+        },
+        "monitorCost": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonitorCost",
+          "required": false,
+          "typeClasses": []
+        },
+        "networkEffectPolicyRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NetworkEffectPolicyRef",
+          "required": false,
+          "typeClasses": []
+        },
         "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "paidReferralBounty": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PaidReferralBounty",
           "required": false,
           "typeClasses": []
         },
@@ -381,7 +426,7 @@
     },
     "record-loop-evidence": {
       "apiName": "record-loop-evidence",
-      "description": "Appends an evidence record to the journal from the observe-evaluate-decide-act loop.",
+      "description": "Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.",
       "displayName": "Record Loop Evidence",
       "operations": [
         {
@@ -497,12 +542,57 @@
             }
           }
         },
+        "homophilyDiscount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HomophilyDiscount",
+          "required": false,
+          "typeClasses": []
+        },
+        "lockInExitBarrier": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "LockInExitBarrier",
+          "required": false,
+          "typeClasses": []
+        },
+        "monitorCost": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonitorCost",
+          "required": false,
+          "typeClasses": []
+        },
+        "networkEffectPolicyRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NetworkEffectPolicyRef",
+          "required": false,
+          "typeClasses": []
+        },
         "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "paidReferralBounty": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PaidReferralBounty",
           "required": false,
           "typeClasses": []
         },
@@ -1859,12 +1949,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "homophilyDiscount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HomophilyDiscount",
+            "rid": "ri.JournalEntry.homophilyDiscount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lockInExitBarrier": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "LockInExitBarrier",
+            "rid": "ri.JournalEntry.lockInExitBarrier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monitorCost": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MonitorCost",
+            "rid": "ri.JournalEntry.monitorCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "networkEffectPolicyRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NetworkEffectPolicyRef",
+            "rid": "ri.JournalEntry.networkEffectPolicyRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
             "rid": "ri.JournalEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paidReferralBounty": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PaidReferralBounty",
+            "rid": "ri.JournalEntry.paidReferralBounty",
             "status": {
               "type": "active"
             },
@@ -2110,12 +2260,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "homophilyDiscount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HomophilyDiscount",
+            "rid": "ri.OperatingRole.homophilyDiscount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lockInExitBarrier": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "LockInExitBarrier",
+            "rid": "ri.OperatingRole.lockInExitBarrier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monitorCost": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MonitorCost",
+            "rid": "ri.OperatingRole.monitorCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "networkEffectPolicyRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NetworkEffectPolicyRef",
+            "rid": "ri.OperatingRole.networkEffectPolicyRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
             "rid": "ri.OperatingRole.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paidReferralBounty": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PaidReferralBounty",
+            "rid": "ri.OperatingRole.paidReferralBounty",
             "status": {
               "type": "active"
             },

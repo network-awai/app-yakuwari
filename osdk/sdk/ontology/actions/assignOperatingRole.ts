@@ -65,11 +65,41 @@ export namespace assignOperatingRole {
       nullable: false;
       type: 'string';
     };
+    homophilyDiscount: {
+      displayName: 'HomophilyDiscount';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    lockInExitBarrier: {
+      displayName: 'LockInExitBarrier';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    monitorCost: {
+      displayName: 'MonitorCost';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    networkEffectPolicyRef: {
+      displayName: 'NetworkEffectPolicyRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ontologyVerificationState: {
       displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    paidReferralBounty: {
+      displayName: 'PaidReferralBounty';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     repositoryAnchorId: {
       displayName: 'RepositoryAnchorId';
@@ -104,7 +134,7 @@ export namespace assignOperatingRole {
   };
 
   /**
-   * Assigns an operating role to a business, setting slot index and capability ceiling.
+   * Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.
    */
   export interface Params {
     readonly assignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -125,7 +155,17 @@ export namespace assignOperatingRole {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly homophilyDiscount?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly lockInExitBarrier?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly monitorCost?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly networkEffectPolicyRef?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly paidReferralBounty?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -141,7 +181,7 @@ export namespace assignOperatingRole {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns an operating role to a business, setting slot index and capability ceiling.
+     * Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignOperatingRole.Params,
@@ -156,7 +196,7 @@ export namespace assignOperatingRole {
 }
 
 /**
- * Assigns an operating role to a business, setting slot index and capability ceiling.
+ * Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -171,7 +211,12 @@ export namespace assignOperatingRole {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} [homophilyDiscount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [lockInExitBarrier]
+ * @param {ActionParam.PrimitiveType<"double">} [monitorCost]
+ * @param {ActionParam.PrimitiveType<"string">} [networkEffectPolicyRef]
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [paidReferralBounty]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} roleName
  * @param {ActionParam.PrimitiveType<"integer">} slotIndex
@@ -181,7 +226,7 @@ export namespace assignOperatingRole {
 export interface assignOperatingRole extends ActionDefinition<assignOperatingRole.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignOperatingRole';
-    description: 'Assigns an operating role to a business, setting slot index and capability ceiling.';
+    description: 'Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.';
     displayName: 'Assign Operating Role';
     modifiedEntities: {
       OperatingRole: {

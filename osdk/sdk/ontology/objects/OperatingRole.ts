@@ -27,7 +27,12 @@ export namespace OperatingRole {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'homophilyDiscount'
+    | 'lockInExitBarrier'
+    | 'monitorCost'
+    | 'networkEffectPolicyRef'
     | 'ontologyVerificationState'
+    | 'paidReferralBounty'
     | 'repositoryAnchorId'
     | 'roleName'
     | 'slotIndex'
@@ -98,9 +103,39 @@ export namespace OperatingRole {
     /**
      *   property status: active
      *
+     *   display name: 'HomophilyDiscount'
+     */
+    readonly homophilyDiscount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LockInExitBarrier'
+     */
+    readonly lockInExitBarrier: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MonitorCost'
+     */
+    readonly monitorCost: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'NetworkEffectPolicyRef'
+     */
+    readonly networkEffectPolicyRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PaidReferralBounty'
+     */
+    readonly paidReferralBounty: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -241,9 +276,39 @@ export interface OperatingRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HomophilyDiscount'
+       */
+      homophilyDiscount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LockInExitBarrier'
+       */
+      lockInExitBarrier: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MonitorCost'
+       */
+      monitorCost: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'NetworkEffectPolicyRef'
+       */
+      networkEffectPolicyRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PaidReferralBounty'
+       */
+      paidReferralBounty: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

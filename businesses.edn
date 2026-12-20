@@ -14,6 +14,32 @@
 ;; Adding a business is one entry here plus one file under yakuwari/.
 
 {:awai.businesses/version 1
+ ;; AWAI-4555 (Wave 3 of AWAI-4546): growth and support roles bind to the
+ ;; wellbecoming network-effect contract
+ ;; `awai.wellbecoming-network-effect.osdk.v1` (network-awai-apex#515).
+ ;; The map is a policy reference only — Data != Authority: it never grants
+ ;; spend, outbound send, deployment or publish authority by itself.
+ ;; :capabilities in each yakuwari/*.edn role file stay the authority path.
+ :awai.businesses/wellbecoming-network-effect
+ {:schema "awai.wellbecoming-network-effect.osdk.v1"
+  :wave 3
+  :ledger "AWAI-4546"
+  :issue "AWAI-4555"
+  :parent-pr "network-awai/network-awai-apex#515"
+  :verification-cost-ceiling 0.20
+  :homophily-discount-floor 0.50
+  :participatory-support
+  {:embedded-in-existing-activity true
+   :value-sharing "outcome-aligned"
+   :verification-cost "< 0.20"
+   :paid-referral-bounty false
+   :lock-in false
+   :population-ranking false}
+  :guardrails
+  {:paid-referral-bounty "forbidden (ADR-0022)"
+   :lock-in-exit-barrier "forbidden (ADR-2608090200)"
+   :population-ranking "forbidden (ADR-2611071400, G8)"
+   :wellbecoming-score-coupling "forbidden (ADR-2611071400, G8)"}}
  :awai.businesses/roles-vocabulary
  {:director "sets what this business is trying to do next, and is the party outward correspondence reaches"
   :engineer "changes the product; proposes patches, never merges them"
@@ -22,8 +48,9 @@
   :financial-chief "keeps cost, revenue, runway and pricing explicit; never moves funds"
   :designer "owns the product's presentation and interaction"
   :sales "converts a named prospect into a paying customer"
-  :marketer "makes the product findable and legible to people who have not heard of it"
-  :supporter "answers the people already using it"
+  :marketer "makes the product findable and legible to people who have not heard of it through existing-activity-embedded participatory support under awai.wellbecoming-network-effect.osdk.v1 (AWAI-4555): outcome-aligned value sharing with verification cost < 0.20, zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200), and zero G8 population ranking or wellbecoming-score coupling (ADR-2611071400); publishing stays :voice-required and this vocabulary grants no spend, send or publish authority"
+  :supporter "answers the people already using it through existing-activity-embedded participatory support under awai.wellbecoming-network-effect.osdk.v1 (AWAI-4555): outcome-aligned value sharing with verification cost < 0.20, zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200), and zero G8 population ranking or wellbecoming-score coupling (ADR-2611071400); outbound mail stays :approval-required and this vocabulary grants no spend, send or publish authority"
+  :work-steward "carries one published work forward as its growth and support steward under awai.wellbecoming-network-effect.osdk.v1 (AWAI-4555): embedded in the work's existing activity, outcome-aligned value sharing with verification cost < 0.20, zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200), and zero G8 population ranking or wellbecoming-score coupling (ADR-2611071400); :capabilities boundaries (:voice-required publish, :approval-required integrate/deploy, :blocked spend where declared) stay unchanged and grant no authority by themselves"
   :disk-maintainer "keeps the resident Mac above its disk floor using fixed cleanup plus evidence-bound candidate receipts, while surfacing resident-release pressure without deleting releases"
   :git-maintainer "keeps git bookkeeping across the west workspace from accumulating: reports interrupted merges and stashes for the human runbook, and prunes only the registrations of working trees that are already gone"
   :domain-steward "operates the agent-first domain portfolio: discovers and prices names, monitors registrations and DNS, prepares exact proposals, and commits only proposals already approved by Passkey"

@@ -14,6 +14,15 @@
 ;; This is also the publish sink for the fleet — ADR-2607022300 fixes it as
 ;; publish + identity registration, never compute. Nothing here runs another
 ;; business's actor; it accepts what they publish.
+;;
+;; AWAI-4555 (Wave 3, AWAI-4546): the marketer and supporter objectives bind
+;; to awai.wellbecoming-network-effect.osdk.v1 — existing-activity-embedded
+;; participatory support, outcome-aligned value sharing with verification
+;; cost < 0.20, zero paid referral bounties (ADR-0022), zero lock-in
+;; (ADR-2608090200), zero G8 population ranking (ADR-2611071400). The
+;; :yakuwari/network-effect-policy-ref key is a policy reference only:
+;; :capabilities below stay the authority path (publish :voice-required,
+;; mail.send :approval-required) and the reference grants nothing.
 
 [{:yakuwari/id :app-aozora/director
   :yakuwari/business :app-aozora
@@ -82,10 +91,18 @@
  {:yakuwari/id :app-aozora/marketer
   :yakuwari/business :app-aozora
   :yakuwari/project "network-awai/app-aozora"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Explain the boundary to the fleet's own contributors, so a new domain repo
    publishes through app-aozora instead of standing up its own PDS. The
-   audience is internal, which makes this documentation more than promotion."
+   audience is internal, which makes this documentation more than promotion.
+   Growth follows awai.wellbecoming-network-effect.osdk.v1 (AWAI-4555):
+   participatory support embedded in the publishing activity contributors
+   already do, outcome-aligned value sharing with verification cost
+   < 0.20, zero paid referral bounties (ADR-0022), zero lock-in
+   (ADR-2608090200), and no G8 population ranking or wellbecoming-score
+   coupling (ADR-2611071400). Publishing stays :voice-required; this
+   objective and policy ref grant no publish, spend or send authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :yakuwari/capabilities
@@ -97,10 +114,17 @@
  {:yakuwari/id :app-aozora/supporter
   :yakuwari/business :app-aozora
   :yakuwari/project "network-awai/app-aozora"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer the repos and people whose records live here, and treat a
    publish-path failure reported by a sibling repo as an incident rather than
-   a question."
+   a question. Support is existing-activity-embedded participatory support
+   under awai.wellbecoming-network-effect.osdk.v1 (AWAI-4555): help lands
+   inside the publishing flow the repo already runs, value sharing stays
+   outcome-aligned with verification cost < 0.20, with zero paid referral
+   bounties (ADR-0022), zero lock-in (ADR-2608090200), and no G8 population
+   ranking or wellbecoming-score coupling (ADR-2611071400). Outbound mail
+   stays :approval-required; this objective grants no send or spend authority."
   :yakuwari/scale {:min 0 :desired 1 :max 2
                    :scale-up-on {:queue-depth 3}}
   :yakuwari/runners [{:runner :claude :weight 1}]

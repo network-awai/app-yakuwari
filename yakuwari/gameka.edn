@@ -12,10 +12,20 @@
 ;; 000 means unreachable. It is NOT the same as a 200 with an empty catalog,
 ;; and a steward that reports "no games found" while the host is dark has
 ;; produced the exact failure this workspace calls a silent pass.
+;; AWAI-4555 (Wave 3, AWAI-4546): every work steward below binds growth and
+;; support to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref — embedded in the work's existing
+;; activity, outcome-aligned value sharing with verification cost < 0.20,
+;; zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200),
+;; zero G8 population ranking (ADR-2611071400). The ref and the objective
+;; sentence are policy references only (Data != Authority): each steward's
+;; :capabilities are unchanged (:voice-required publish, :approval-required
+;; integrate/deploy) and nothing here grants spend, send or publish authority.
 
 [{:yakuwari/id :gameka/work-survivors-zombie
   :yakuwari/business :gameka
   :yakuwari/project "cloud-itonami/gameka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry the survivors-zombie gameSpec forward — the baseline spec that
    survivors-zombie-mall varies from, which makes a change here a change to
@@ -23,7 +33,10 @@
    does not, make restoring it the bounded outcome and report the measured
    status code rather than describing the catalog from the repo. Once it
    answers, balance and runtime-knob changes are proposals with the arithmetic
-   shown, never edits justified by feel."
+   shown, never edits justified by feel.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -43,6 +56,7 @@
  {:yakuwari/id :gameka/work-survivors-zombie-mall
   :yakuwari/business :gameka
   :yakuwari/project "cloud-itonami/gameka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry the survivors-zombie-mall gameSpec forward — shopping-mall siege,
    scored 830/1000 by its own critic pass (fun 820 / balance 770 / theme 910 /
@@ -52,7 +66,10 @@
    unreachable, not as an empty catalog. It shares survivors-runtime with the
    baseline spec, so state whether a proposed change is mall-only or touches
    both — a runtime change presented as a mall change is how the sibling spec
-   breaks without anyone editing it."
+   breaks without anyone editing it.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward

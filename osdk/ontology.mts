@@ -33,6 +33,10 @@ const reqChoice = (values: readonly string[]) => ({
   required: true,
   allowedValues: oneOf(values),
 });
+const optStr = () => ({ customParameterType: "string" as const, required: false });
+const optInt = () => ({ customParameterType: "integer" as const, required: false });
+const optDbl = () => ({ customParameterType: "double" as const, required: false });
+const optBool = () => ({ customParameterType: "boolean" as const, required: false });
 
 // Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
 export const sptValidationDigest = importSharedPropertyType({
@@ -165,6 +169,11 @@ export const objOperatingRole = defineObject({
     slotIndex: int(),
     capabilityCeiling: dbl(),
     autonomous: bool(),
+    networkEffectPolicyRef: str(),
+    monitorCost: dbl(),
+    homophilyDiscount: dbl(),
+    paidReferralBounty: bool(),
+    lockInExitBarrier: bool(),
     assignedAt: ts(),
     repositoryAnchorId: str(),
     canonicalTargetId: str(),
@@ -244,6 +253,11 @@ export const objJournalEntry = defineObject({
     phase: str(),
     evidenceDigest: str(),
     verified: bool(),
+    networkEffectPolicyRef: str(),
+    monitorCost: dbl(),
+    homophilyDiscount: dbl(),
+    paidReferralBounty: bool(),
+    lockInExitBarrier: bool(),
     recordedAt: ts(),
     repositoryAnchorId: str(),
     canonicalTargetId: str(),
@@ -468,13 +482,18 @@ export const actionAssignOperatingRole = defineCreateObjectAction({
   objectType: objOperatingRole,
   apiName: "assign-operating-role",
   displayName: "Assign Operating Role",
-  description: "Assigns an operating role to a business, setting slot index and capability ceiling.",
+  description: "Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     roleName: reqStr(),
     slotIndex: reqInt(),
     capabilityCeiling: reqDbl(),
+    networkEffectPolicyRef: optStr(),
+    monitorCost: optDbl(),
+    homophilyDiscount: optDbl(),
+    paidReferralBounty: optBool(),
+    lockInExitBarrier: optBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -525,13 +544,18 @@ export const actionRecordLoopEvidence = defineCreateObjectAction({
   objectType: objJournalEntry,
   apiName: "record-loop-evidence",
   displayName: "Record Loop Evidence",
-  description: "Appends an evidence record to the journal from the observe-evaluate-decide-act loop.",
+  description: "Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     phase: reqStr(),
     evidenceDigest: reqStr(),
     verified: reqBool(),
+    networkEffectPolicyRef: optStr(),
+    monitorCost: optDbl(),
+    homophilyDiscount: optDbl(),
+    paidReferralBounty: optBool(),
+    lockInExitBarrier: optBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

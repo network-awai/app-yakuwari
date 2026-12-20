@@ -737,6 +737,140 @@
                 "active": {}
               }
             },
+            "networkEffectPolicyRef": {
+              "apiName": "networkEffectPolicyRef",
+              "displayMetadata": {
+                "displayName": "NetworkEffectPolicyRef",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "monitorCost": {
+              "apiName": "monitorCost",
+              "displayMetadata": {
+                "displayName": "MonitorCost",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "homophilyDiscount": {
+              "apiName": "homophilyDiscount",
+              "displayMetadata": {
+                "displayName": "HomophilyDiscount",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "paidReferralBounty": {
+              "apiName": "paidReferralBounty",
+              "displayMetadata": {
+                "displayName": "PaidReferralBounty",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "lockInExitBarrier": {
+              "apiName": "lockInExitBarrier",
+              "displayMetadata": {
+                "displayName": "LockInExitBarrier",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
             "assignedAt": {
               "apiName": "assignedAt",
               "displayMetadata": {
@@ -1092,6 +1226,26 @@
                   "autonomous": {
                     "type": "column",
                     "column": "autonomous"
+                  },
+                  "networkEffectPolicyRef": {
+                    "type": "column",
+                    "column": "networkEffectPolicyRef"
+                  },
+                  "monitorCost": {
+                    "type": "column",
+                    "column": "monitorCost"
+                  },
+                  "homophilyDiscount": {
+                    "type": "column",
+                    "column": "homophilyDiscount"
+                  },
+                  "paidReferralBounty": {
+                    "type": "column",
+                    "column": "paidReferralBounty"
+                  },
+                  "lockInExitBarrier": {
+                    "type": "column",
+                    "column": "lockInExitBarrier"
                   },
                   "assignedAt": {
                     "type": "column",
@@ -2398,6 +2552,140 @@
                 "active": {}
               }
             },
+            "networkEffectPolicyRef": {
+              "apiName": "networkEffectPolicyRef",
+              "displayMetadata": {
+                "displayName": "NetworkEffectPolicyRef",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "monitorCost": {
+              "apiName": "monitorCost",
+              "displayMetadata": {
+                "displayName": "MonitorCost",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "homophilyDiscount": {
+              "apiName": "homophilyDiscount",
+              "displayMetadata": {
+                "displayName": "HomophilyDiscount",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "double",
+                "double": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "paidReferralBounty": {
+              "apiName": "paidReferralBounty",
+              "displayMetadata": {
+                "displayName": "PaidReferralBounty",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
+            "lockInExitBarrier": {
+              "apiName": "lockInExitBarrier",
+              "displayMetadata": {
+                "displayName": "LockInExitBarrier",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "boolean",
+                "boolean": {}
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
             "recordedAt": {
               "apiName": "recordedAt",
               "displayMetadata": {
@@ -2749,6 +3037,26 @@
                   "verified": {
                     "type": "column",
                     "column": "verified"
+                  },
+                  "networkEffectPolicyRef": {
+                    "type": "column",
+                    "column": "networkEffectPolicyRef"
+                  },
+                  "monitorCost": {
+                    "type": "column",
+                    "column": "monitorCost"
+                  },
+                  "homophilyDiscount": {
+                    "type": "column",
+                    "column": "homophilyDiscount"
+                  },
+                  "paidReferralBounty": {
+                    "type": "column",
+                    "column": "paidReferralBounty"
+                  },
+                  "lockInExitBarrier": {
+                    "type": "column",
+                    "column": "lockInExitBarrier"
                   },
                   "recordedAt": {
                     "type": "column",
@@ -4608,6 +4916,26 @@
                         "type": "parameterId",
                         "parameterId": "autonomous"
                       },
+                      "networkEffectPolicyRef": {
+                        "type": "parameterId",
+                        "parameterId": "networkEffectPolicyRef"
+                      },
+                      "monitorCost": {
+                        "type": "parameterId",
+                        "parameterId": "monitorCost"
+                      },
+                      "homophilyDiscount": {
+                        "type": "parameterId",
+                        "parameterId": "homophilyDiscount"
+                      },
+                      "paidReferralBounty": {
+                        "type": "parameterId",
+                        "parameterId": "paidReferralBounty"
+                      },
+                      "lockInExitBarrier": {
+                        "type": "parameterId",
+                        "parameterId": "lockInExitBarrier"
+                      },
                       "assignedAt": {
                         "type": "parameterId",
                         "parameterId": "assignedAt"
@@ -4783,6 +5111,146 @@
                   "conditionalOverrides": []
                 },
                 "autonomous": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "networkEffectPolicyRef": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "monitorCost": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "homophilyDiscount": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "paidReferralBounty": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "lockInExitBarrier": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
@@ -5164,7 +5632,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Assigns an operating role to a business, setting slot index and capability ceiling.",
+              "description": "Assigns an operating role to a business, setting slot index and capability ceiling. AWAI-4555: growth/support roles bind to awai.wellbecoming-network-effect.osdk.v1 via networkEffectPolicyRef; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed. The policy ref grants no spend, send or publish authority.",
               "displayName": "Assign Operating Role",
               "icon": {
                 "type": "blueprint",
@@ -5182,6 +5650,11 @@
               "roleName",
               "slotIndex",
               "capabilityCeiling",
+              "networkEffectPolicyRef",
+              "monitorCost",
+              "homophilyDiscount",
+              "paidReferralBounty",
+              "lockInExitBarrier",
               "egressPermitted",
               "executionMode",
               "validationDigest",
@@ -5252,6 +5725,66 @@
                 },
                 "displayMetadata": {
                   "displayName": "Autonomous",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "networkEffectPolicyRef": {
+                "id": "networkEffectPolicyRef",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "NetworkEffectPolicyRef",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "monitorCost": {
+                "id": "monitorCost",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "MonitorCost",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "homophilyDiscount": {
+                "id": "homophilyDiscount",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "HomophilyDiscount",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "paidReferralBounty": {
+                "id": "paidReferralBounty",
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "displayMetadata": {
+                  "displayName": "PaidReferralBounty",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "lockInExitBarrier": {
+                "id": "lockInExitBarrier",
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "displayMetadata": {
+                  "displayName": "LockInExitBarrier",
                   "description": "",
                   "typeClasses": []
                 }
@@ -7004,6 +7537,26 @@
                         "type": "parameterId",
                         "parameterId": "verified"
                       },
+                      "networkEffectPolicyRef": {
+                        "type": "parameterId",
+                        "parameterId": "networkEffectPolicyRef"
+                      },
+                      "monitorCost": {
+                        "type": "parameterId",
+                        "parameterId": "monitorCost"
+                      },
+                      "homophilyDiscount": {
+                        "type": "parameterId",
+                        "parameterId": "homophilyDiscount"
+                      },
+                      "paidReferralBounty": {
+                        "type": "parameterId",
+                        "parameterId": "paidReferralBounty"
+                      },
+                      "lockInExitBarrier": {
+                        "type": "parameterId",
+                        "parameterId": "lockInExitBarrier"
+                      },
                       "recordedAt": {
                         "type": "parameterId",
                         "parameterId": "recordedAt"
@@ -7173,6 +7726,146 @@
                       "required": {
                         "type": "required",
                         "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "networkEffectPolicyRef": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "monitorCost": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "homophilyDiscount": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "numericInput",
+                        "numericInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "range",
+                        "range": {
+                          "type": "range",
+                          "range": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "paidReferralBounty": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "lockInExitBarrier": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "notRequired",
+                        "notRequired": {}
                       }
                     }
                   },
@@ -7532,7 +8225,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Appends an evidence record to the journal from the observe-evaluate-decide-act loop.",
+              "description": "Appends an evidence record to the journal from the observe-evaluate-decide-act loop. AWAI-4555: loop evidence for growth/support roles carries networkEffectPolicyRef against awai.wellbecoming-network-effect.osdk.v1; the runtime rejects paid referral bounties, lock-in exit barriers, G8 ranking fields, homophilyDiscount < 0.50 and monitorCost >= 0.20 fail-closed.",
               "displayName": "Record Loop Evidence",
               "icon": {
                 "type": "blueprint",
@@ -7550,6 +8243,11 @@
               "phase",
               "evidenceDigest",
               "verified",
+              "networkEffectPolicyRef",
+              "monitorCost",
+              "homophilyDiscount",
+              "paidReferralBounty",
+              "lockInExitBarrier",
               "egressPermitted",
               "executionMode",
               "validationDigest",
@@ -7607,6 +8305,66 @@
                 },
                 "displayMetadata": {
                   "displayName": "Verified",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "networkEffectPolicyRef": {
+                "id": "networkEffectPolicyRef",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "NetworkEffectPolicyRef",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "monitorCost": {
+                "id": "monitorCost",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "MonitorCost",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "homophilyDiscount": {
+                "id": "homophilyDiscount",
+                "type": {
+                  "type": "double",
+                  "double": {}
+                },
+                "displayMetadata": {
+                  "displayName": "HomophilyDiscount",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "paidReferralBounty": {
+                "id": "paidReferralBounty",
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "displayMetadata": {
+                  "displayName": "PaidReferralBounty",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "lockInExitBarrier": {
+                "id": "lockInExitBarrier",
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "displayMetadata": {
+                  "displayName": "LockInExitBarrier",
                   "description": "",
                   "typeClasses": []
                 }

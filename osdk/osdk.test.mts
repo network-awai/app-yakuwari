@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { ACTION_BINDINGS, CROSS_ONTOLOGY_MODE, ONTOLOGY_RID, type ActionApiName } from "./constants.mts";
+import {
+  ACTION_BINDINGS,
+  CROSS_ONTOLOGY_MODE,
+  NETWORK_EFFECT_HOMOPHILY_DISCOUNT_FLOOR,
+  NETWORK_EFFECT_MONITOR_COST_CEILING,
+  ONTOLOGY_RID,
+  WELLBECOMING_NETWORK_EFFECT_SCHEMA,
+  type ActionApiName,
+} from "./constants.mts";
 import { computeValidationDigest, createDomainOsdkRuntime, getSchemaSummary } from "./runtime.mts";
 
 const osdkDir = import.meta.dirname;
@@ -95,5 +103,101 @@ describe("network-awai/app-yakuwari Palantir OSDK & Kotoba OaC", () => {
     // Reject duplicate execution idempotency violation
     const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
     assert.equal(dup.ok, false);
+  });
+
+  it("binds OperatingRole and JournalEntry to awai.wellbecoming-network-effect.osdk.v1 with fail-closed guardrails (AWAI-4555)", () => {
+    const runtime = createDomainOsdkRuntime();
+    const roleBase: Record<string, unknown> = {
+      entityId: "role-marketer-1",
+      roleName: "marketer",
+      slotIndex: 1,
+      capabilityCeiling: 0.5,
+      egressPermitted: false,
+      executionMode: "VALIDATE_ONLY",
+      governanceStatus: "admitted",
+      createdAt: "2026-12-20T00:00:00.000Z",
+    };
+    const withDigest = (p: Record<string, unknown>) => ({ ...p, validationDigest: computeValidationDigest(p) });
+
+    // Valid binding passes VALIDATE_ONLY and stamps the default policy ref on execute.
+    const valid = withDigest({
+      ...roleBase,
+      networkEffectPolicyRef: WELLBECOMING_NETWORK_EFFECT_SCHEMA,
+      monitorCost: 0.19,
+      homophilyDiscount: 0.5,
+      paidReferralBounty: false,
+      lockInExitBarrier: false,
+    });
+    assert.equal(runtime.executeAction("assign-operating-role", "VALIDATE_ONLY", valid).ok, true);
+    const executed = runtime.executeAction("assign-operating-role", "VALIDATE_AND_EXECUTE", {
+      ...valid,
+      executionMode: "VALIDATE_AND_EXECUTE",
+    });
+    assert.equal(executed.ok, true);
+    assert.equal(executed.record?.networkEffectPolicyRef, WELLBECOMING_NETWORK_EFFECT_SCHEMA);
+    assert.equal(
+      (summaryWellbecoming().schema),
+      WELLBECOMING_NETWORK_EFFECT_SCHEMA,
+    );
+
+    // Omitting the ref defaults to the canonical schema on execute.
+    const omitted = runtime.executeAction("assign-operating-role", "VALIDATE_AND_EXECUTE", {
+      ...withDigest({ ...roleBase, entityId: "role-supporter-1", roleName: "supporter" }),
+      executionMode: "VALIDATE_AND_EXECUTE",
+    });
+    assert.equal(omitted.ok, true);
+    assert.equal(omitted.record?.networkEffectPolicyRef, WELLBECOMING_NETWORK_EFFECT_SCHEMA);
+
+    const rejected: Array<[string, Record<string, unknown>]> = [
+      ["wrong policy ref", { networkEffectPolicyRef: "awai.wellbecoming-network-effect.osdk.v2" }],
+      ["paid referral bounty", { paidReferralBounty: true }],
+      ["lock-in exit barrier", { lockInExitBarrier: true }],
+      ["monitorCost at ceiling", { monitorCost: NETWORK_EFFECT_MONITOR_COST_CEILING }],
+      ["monitorCost above ceiling", { monitorCost: 0.5 }],
+      ["homophilyDiscount below floor", { homophilyDiscount: 0.49 }],
+      ["wellbecomingScore field", { wellbecomingScore: 42 }],
+      ["leaderboard field", { leaderboard: true }],
+      ["nested ranking field", { metrics: { populationRank: 3 } }],
+    ];
+    for (const [label, extra] of rejected) {
+      const payload = withDigest({ ...roleBase, entityId: `bad-${label}`, ...extra });
+      const result = runtime.executeAction("assign-operating-role", "VALIDATE_ONLY", payload);
+      assert.equal(result.ok, false, label);
+      assert.match(result.reason ?? "", /Wellbecoming network-effect violation/, label);
+    }
+
+    // record-loop-evidence carries the same guardrails.
+    const evidenceBase: Record<string, unknown> = {
+      entityId: "evidence-1",
+      phase: "observe",
+      evidenceDigest: "abc123",
+      verified: true,
+      egressPermitted: false,
+      executionMode: "VALIDATE_ONLY",
+      governanceStatus: "admitted",
+      createdAt: "2026-12-20T00:00:00.000Z",
+    };
+    const goodEvidence = runtime.executeAction(
+      "record-loop-evidence",
+      "VALIDATE_AND_EXECUTE",
+      {
+        ...withDigest({ ...evidenceBase, monitorCost: 0.1, homophilyDiscount: 0.75 }),
+        executionMode: "VALIDATE_AND_EXECUTE",
+      },
+    );
+    assert.equal(goodEvidence.ok, true);
+    assert.equal(goodEvidence.record?.networkEffectPolicyRef, WELLBECOMING_NETWORK_EFFECT_SCHEMA);
+
+    const badEvidence = runtime.executeAction(
+      "record-loop-evidence",
+      "VALIDATE_ONLY",
+      withDigest({ ...evidenceBase, entityId: "evidence-bad", monitorCost: 0.2 }),
+    );
+    assert.equal(badEvidence.ok, false);
+    assert.match(badEvidence.reason ?? "", /monitorCost/);
+
+    function summaryWellbecoming() {
+      return getSchemaSummary().wellbecomingNetworkEffect;
+    }
   });
 });

@@ -15,11 +15,21 @@
 ;; not a business.
 ;;
 ;; Every steward is :max 1 — two agents holding one work's continuity is the
+;; AWAI-4555 (Wave 3, AWAI-4546): every work steward below binds growth and
+;; support to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref — embedded in the work's existing
+;; activity, outcome-aligned value sharing with verification cost < 0.20,
+;; zero paid referral bounties (ADR-0022), zero lock-in (ADR-2608090200),
+;; zero G8 population ranking (ADR-2611071400). The ref and the objective
+;; sentence are policy references only (Data != Authority): each steward's
+;; :capabilities are unchanged (:voice-required publish, :approval-required
+;; integrate/deploy) and nothing here grants spend, send or publish authority.
 ;; failure this decomposition prevents.
 
 [{:yakuwari/id :animeka/work-shiropico
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry シロ & ピコ (制作中) forward.
    It is IN PRODUCTION (制作中) while six of its siblings are still 企画, so it is
@@ -29,7 +39,10 @@
    cut nobody has started look identical in a progress bar. Its only
    published episode carries a hash slug (ep-50c8799c) where every sibling
    carries a readable one — say whether that is deliberate before more
-   episodes inherit it."
+   episodes inherit it.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -47,13 +60,17 @@
  {:yakuwari/id :animeka/work-hagane
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 鋼刃学園 (放送中) forward.
    It is the ONLY title AIRING (放送中), which makes it the one work in animeka
    with an audience already waiting on a cadence. Adaptation is the binding
    constraint: it comes from a completed 12-volume manga, so an episode may
    compress or reorder but must not contradict a source a viewer can go and
-   read. Name the volume range each episode covers."
+   read. Name the volume range each episode covers.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -71,13 +88,17 @@
  {:yakuwari/id :animeka/work-isekai
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 異世界自販機に転生した俺 (企画) forward.
    Still 企画. The premise (a salaryman reincarnated as a vending machine,
    helping others in exchange for coins) is a strong constraint disguised as a
    gag: a protagonist who cannot move or speak normally has to carry scenes
    somehow. Settle that before storyboards — a work whose lead cannot act is
-   not a work that reaches production."
+   not a work that reaches production.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -95,13 +116,17 @@
  {:yakuwari/id :animeka/work-sakura
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 桜の記憶 (企画) forward.
    Still 企画. A closing rural high school and a final culture festival is the
    most conventional premise in the catalog, so state what this one does that
    the genre does not already do. If the answer is nothing, say so and
    recommend it stay at 企画 rather than consuming production capacity that
-   シロ&ピコ and 鋼刃学園 are currently using."
+   シロ&ピコ and 鋼刃学園 are currently using.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -119,6 +144,7 @@
  {:yakuwari/id :animeka/work-ramen
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry The Last Ramen Master (企画) forward.
    Still 企画, and the only DOCUMENTARY in a catalog of fiction — a 90-year-old
@@ -126,7 +152,10 @@
    it the one title whose subject may be a real person: establish whether it
    is, and if so treat consent, likeness and accuracy as gating conditions
    rather than production details. Do not proceed on the assumption it is
-   fictional."
+   fictional.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -144,13 +173,17 @@
  {:yakuwari/id :animeka/work-nyacat
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry NyaCat Multiverse (企画) forward.
    Still 企画. It is built on Nyan Cat, an existing internet meme with an
    identifiable author, so the first duty is rights, not storyboards:
    establish what may actually be used and under what terms. A short-form
    comedy that cannot be published is cheaper to stop now than after
-   animation. Report the answer even when it is 'no'."
+   animation. Report the answer even when it is 'no'.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -168,13 +201,17 @@
  {:yakuwari/id :animeka/work-konbi
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 異世界コンビニ店長 (企画) forward.
    Still 企画. It shares an isekai premise with 異世界自販機に転生した俺 in the
    same catalog, so say plainly what separates them — modern management
    rebuilding a kingdom's economy is a different story engine from a vending
    machine, but a viewer meeting both on one 作品一覧 page will not infer that.
-   Two titles indistinguishable at the catalog level compete with each other."
+   Two titles indistinguishable at the catalog level compete with each other.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward
@@ -192,13 +229,17 @@
  {:yakuwari/id :animeka/work-toshi
   :yakuwari/business :animeka
   :yakuwari/project "cloud-itonami/animeka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 都市伝説探偵クラブ (企画) forward.
    Still 企画. Four middle-schoolers chasing urban legends with phones and
    social media is the catalog's only title aimed at an age group that
    constrains what may be shown — horror and comedy crossing in a work with
    minor leads. State the content boundary you are writing to before scripts,
-   not after a scene has to be cut."
+   not after a scene has to be cut.
+   Audience support follows awai.wellbecoming-network-effect.osdk.v1
+   (AWAI-4555): embedded, outcome-aligned, verification cost < 0.20, zero
+   referral bounties/lock-in/G8 ranking; this grants no authority."
   :yakuwari/scale {:min 0 :desired 1 :max 1}
   :yakuwari/runners [{:runner :claude :weight 1}]
   :bot/role :work-steward

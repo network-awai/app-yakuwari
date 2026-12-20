@@ -4,6 +4,14 @@
 ;; three authored roles narrow their filesystem authority to the implementation
 ;; repository; every other Cloud Itonami role keeps the generated business
 ;; workspace.
+;;
+;; AWAI-4555 (Wave 3, AWAI-4546): no authored marketer/supporter file exists
+;; here — those roles are generated from workforce.edn templates, which now
+;; carry :yakuwari/network-effect-policy-ref =
+;; "awai.wellbecoming-network-effect.osdk.v1" and the participatory-support
+;; objective; registry/complete-roles propagates the ref to generated roles.
+;; The ref is a policy pointer only (Data != Authority): each role's
+;; :capabilities stay the sole authority path, unchanged by this binding.
 
 [{:yakuwari/id :cloud-itonami/engineer
   :yakuwari/business :cloud-itonami

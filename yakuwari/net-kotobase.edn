@@ -10,6 +10,11 @@
 ;; obligation with money attached, not a courtesy. That is why
 ;; :incident.respond is the one capability in this file allowed to act
 ;; without waiting for a human.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged).
 
 [{:yakuwari/id :net-kotobase/director
   :yakuwari/business :net-kotobase
@@ -88,6 +93,7 @@
  {:yakuwari/id :net-kotobase/marketer
   :yakuwari/business :net-kotobase
   :yakuwari/project "net-kotobase/control-plane"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make the service legible to engineers evaluating a graph database. Every
    published benchmark or availability figure must be one the runbook and the
@@ -107,6 +113,7 @@
  {:yakuwari/id :net-kotobase/supporter
   :yakuwari/business :net-kotobase
   :yakuwari/project "net-kotobase/control-plane"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer operators and triage incidents against the alpha operational
    objectives and incident thresholds the service-level document defines.

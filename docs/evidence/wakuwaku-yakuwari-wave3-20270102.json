@@ -1,0 +1,5039 @@
+{
+  "receiptDate": "2027-01-02",
+  "wave": 3,
+  "issue": "AWAI-5198",
+  "parentIssue": "AWAI-5197",
+  "ledger": "AWAI-5196",
+  "botItem": 1850,
+  "handanScope": "codex:AWAI-5198",
+  "baseCommit": "724a2ae58948cb37d46f871d2940252b67c60102",
+  "beforeReceipt": {
+    "path": "docs/evidence/wakuwaku-yakuwari-20270102.json",
+    "sha256": "8062306d4a1512d8d920ec8aec0540fb5e995f8706929eb4628bdf56ad5d0dc7",
+    "auditDigest": "843674f5013e4e69014a5f31cc75584b09c9882549dfa44da2bad357710d8c1f"
+  },
+  "comparison": {
+    "growthSupportOrStewardPolicyRefBound": {
+      "before": "18/39",
+      "after": "39/39"
+    },
+    "totalPolicyRefBoundAuthored": {
+      "before": 15,
+      "after": 36
+    },
+    "totalPolicyRefBoundEffective": {
+      "before": 20,
+      "after": 41
+    },
+    "gapCounts": {
+      "missing-policy-ref-on-authored-growth-support": {
+        "before": 12,
+        "after": 0
+      },
+      "missing-policy-ref-on-creative-steward": {
+        "before": 9,
+        "after": 0
+      },
+      "missing-edn-moyoshi-decay-window": {
+        "before": 1,
+        "after": 0
+      },
+      "missing-edn-coordination-overhead": {
+        "before": 1,
+        "after": 0
+      },
+      "autonomous-publish-capability": {
+        "before": 2,
+        "after": 2,
+        "note": "Preserved ADR-2608291800 self-labelled fiction/factory exceptions on club-shinshi/cast-member and club-shinshi/producer"
+      }
+    },
+    "changedBusinesses": [
+      {
+        "businessId": "club-shinshi",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "autonomous-publish-capability",
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": [
+          "autonomous-publish-capability"
+        ]
+      },
+      {
+        "businessId": "mangaka",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "beforeBound": 0,
+        "afterBound": 5,
+        "targetTotal": 5,
+        "beforeGaps": [
+          "missing-policy-ref-on-creative-steward"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "net-babiniku",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "net-kotobase",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "network-isekai",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "nexus-x402",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "oppai-fans",
+        "decompositionKind": "role-decomposed-startup",
+        "beforeBound": 0,
+        "afterBound": 2,
+        "targetTotal": 2,
+        "beforeGaps": [
+          "missing-policy-ref-on-authored-growth-support"
+        ],
+        "afterGaps": []
+      },
+      {
+        "businessId": "yukkuri",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "beforeBound": 0,
+        "afterBound": 4,
+        "targetTotal": 4,
+        "beforeGaps": [
+          "missing-policy-ref-on-creative-steward"
+        ],
+        "afterGaps": []
+      }
+    ]
+  },
+  "audit": {
+    "schema": "awai.wakuwaku-yakuwari-kizuna.osdk.v1",
+    "repo": "network-awai/app-yakuwari",
+    "issue": "AWAI-5198",
+    "parentIssue": "AWAI-5197",
+    "ledger": "AWAI-5196",
+    "botItem": 1850,
+    "handanScope": "codex:AWAI-5198",
+    "upstreamContracts": {
+      "wellbecomingNetworkEffect": "awai.wellbecoming-network-effect.osdk.v1",
+      "wellbecomingIssue": "AWAI-4555",
+      "wellbecomingLedger": "AWAI-4546",
+      "wakuwakuOrgDesign": "awai.wakuwaku-org-design.osdk.v1",
+      "wakuwakuOrgPr": "network-awai/network-awai-apex#739",
+      "moyoshiContract": {
+        "schema": "com.etzhayyim.moyoshi.convening-contract.v1",
+        "adr": "ADR-2606272100",
+        "sourceRepo": "network-awai/app-moyoshi",
+        "canonicalRepo": "network-awai/actor-moyoshi",
+        "bindingMode": "contract-bound-local-only",
+        "liveCrossRepoRpc": false,
+        "settleWindowDays": 14,
+        "attendanceMintForbidden": true,
+        "requiresHumanHostSignoff": true,
+        "gates": [
+          "G1-propose-not-act",
+          "G2-bonds-not-turnout",
+          "G3-opening-not-enclosure",
+          "G4-mint-on-validated-ties-only",
+          "G5-consent-bound",
+          "G6-no-server-key"
+        ],
+        "epistemicNote": "Referenced by contract shape only (contract-bound-local-only; zero live cross-repo RPC). ADR-2606272100 defines 1-day epoch settle-at = epoch + S without fixing a universal numeric S; 14 days is a local policy-shape default."
+      }
+    },
+    "authorityInvariants": {
+      "proposalOnly": true,
+      "grantsAuthority": false,
+      "dataEqualsAuthority": false
+    },
+    "businessesEdnHasWellbecomingPolicy": true,
+    "businessesEdnHasWakuwakuContract": true,
+    "ednContractDefaults": {
+      "settleWindowDays": 14,
+      "settleWindowDefaultSource": "contract-default-from-AWAI-5196-and-ADR-2606272100",
+      "coordinationOverheadPerActive": 0.18,
+      "coordinationOverheadDefaultSource": "contract-default-from-AWAI-5196-and-ADR-2606272100",
+      "provenance": "contract-default-from-AWAI-5196-and-ADR-2606272100",
+      "empiricalPrimaryMeasurement": false,
+      "proposalOnly": true,
+      "grantsAuthority": false,
+      "dataEqualsAuthority": false
+    },
+    "summary": {
+      "totalBusinesses": 27,
+      "totalDeclaredRoles": 162,
+      "totalAuthoredRoles": 79,
+      "totalTemplateFilledRoles": 83,
+      "totalEffectiveRoles": 162,
+      "totalMissingRoles": 0,
+      "totalAbsentDeclared": 85,
+      "totalMappedRoles": 162,
+      "totalUnmappedRoles": 0,
+      "totalPolicyRefBoundAuthored": 36,
+      "totalPolicyRefBoundEffective": 41,
+      "totalGrowthSupportOrStewardRoles": 39,
+      "totalGrowthSupportOrStewardPolicyRefBound": 39,
+      "totalCapabilityGatedRoles": 157,
+      "businessDecompositionCounts": {
+        "role-decomposed-startup": 9,
+        "work-decomposed-creative-ka": 5,
+        "actor-decomposed-tamaki": 1,
+        "role-decomposed-vertical": 8,
+        "role-decomposed-program": 3,
+        "analysis-only-corpus": 1
+      },
+      "roleClassCounts": {
+        "governance-stewardship": 49,
+        "infrastructure-craft": 56,
+        "role-cluster-support": 19,
+        "outreach-commerce": 10,
+        "trust-safety": 8,
+        "steward-memory": 20
+      },
+      "gapCounts": {
+        "autonomous-publish-capability": 2
+      }
+    },
+    "businesses": [
+      {
+        "businessId": "animeka",
+        "name": "animeka",
+        "repo": "cloud-itonami/animeka",
+        "domain": "animeka.gftd.ai",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "declaredRoleCount": 8,
+        "authoredRoleCount": 8,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 2,
+        "policyRefBoundEffectiveCount": 8,
+        "growthSupportOrStewardCount": 8,
+        "growthSupportOrStewardBoundCount": 8,
+        "roleClassCounts": {
+          "steward-memory": 8
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 8,
+          "approvalRequired": 16,
+          "blocked": 0,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "app-aozora",
+        "name": "app aozora",
+        "repo": "network-awai/app-aozora",
+        "domain": "aozora.app",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 8,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 1,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "role-cluster-support": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 11,
+          "blocked": 5,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "biyo",
+        "name": "itonami 美容",
+        "repo": "cloud-itonami/cloud-itonami-isic-9602",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "chuko-sha",
+        "name": "itonami 中古車",
+        "repo": "cloud-itonami/cloud-itonami-isic-4510",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "cloud-itonami",
+        "name": "Cloud Itonami",
+        "repo": "network-awai/cloud-itonami",
+        "domain": "itonami.cloud",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 12,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 7,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 0,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 6,
+          "outreach-commerce": 1,
+          "role-cluster-support": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 14,
+          "blocked": 4,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "cloud-itonami-numbering",
+        "name": "Cloud Itonami Numbering",
+        "repo": "cloud-itonami/cloud-itonami-numbering",
+        "domain": null,
+        "decompositionKind": "role-decomposed-program",
+        "declaredRoleCount": 8,
+        "authoredRoleCount": 1,
+        "templateFilledRoleCount": 7,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 2,
+        "policyRefBoundEffectiveCount": 1,
+        "growthSupportOrStewardCount": 1,
+        "growthSupportOrStewardBoundCount": 1,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 2,
+          "outreach-commerce": 1,
+          "role-cluster-support": 1,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 12,
+          "blocked": 6,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "cloud-murakumo",
+        "name": "murakumo.cloud",
+        "repo": "network-awai/cloud-murakumo",
+        "domain": "murakumo.cloud",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 12,
+        "authoredRoleCount": 3,
+        "templateFilledRoleCount": 9,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 0,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "outreach-commerce": 3,
+          "role-cluster-support": 2,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 22,
+          "blocked": 12,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "club-shinshi",
+        "name": "club shinshi",
+        "repo": "network-awai/club-shinshi",
+        "domain": "shinshi.club",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 12,
+        "authoredRoleCount": 9,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 0,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "outreach-commerce": 3,
+          "role-cluster-support": 2,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 16,
+          "blocked": 4,
+          "autonomousPublishRoles": [
+            "club-shinshi/cast-member",
+            "club-shinshi/producer"
+          ]
+        },
+        "gaps": [
+          "autonomous-publish-capability"
+        ]
+      },
+      {
+        "businessId": "dougaka",
+        "name": "dougaka",
+        "repo": "cloud-itonami/ai-gftd-dougaka",
+        "domain": "dougaka.gftd.ai",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "declaredRoleCount": 3,
+        "authoredRoleCount": 3,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 3,
+        "policyRefBoundEffectiveCount": 3,
+        "growthSupportOrStewardCount": 1,
+        "growthSupportOrStewardBoundCount": 1,
+        "roleClassCounts": {
+          "infrastructure-craft": 2,
+          "steward-memory": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 4,
+          "blocked": 4,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "etzhayyim",
+        "name": "etzhayyim",
+        "repo": "etzhayyim/tamaki",
+        "domain": "etzhayyim.com",
+        "decompositionKind": "actor-decomposed-tamaki",
+        "declaredRoleCount": 6,
+        "authoredRoleCount": 6,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 4,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 1,
+          "trust-safety": 2,
+          "infrastructure-craft": 3
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 10,
+          "approvalRequired": 2,
+          "blocked": 6,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "gameka",
+        "name": "gameka",
+        "repo": "cloud-itonami/gameka",
+        "domain": "gameka.gftd.ai",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "declaredRoleCount": 2,
+        "authoredRoleCount": 2,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 2,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "steward-memory": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 2,
+          "approvalRequired": 4,
+          "blocked": 0,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "hyakka",
+        "name": "hyakka",
+        "repo": "network-awai/app-hyakka",
+        "domain": "wiki.kotobase.net",
+        "decompositionKind": "analysis-only-corpus",
+        "declaredRoleCount": 1,
+        "authoredRoleCount": 1,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 8,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "infrastructure-craft": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 4,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "inshoku",
+        "name": "itonami 飲食",
+        "repo": "cloud-itonami/cloud-itonami-isic-5610",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "kbb-migration",
+        "name": "KBB migration",
+        "repo": "kotoba-lang/kotoba",
+        "domain": null,
+        "decompositionKind": "role-decomposed-program",
+        "declaredRoleCount": 3,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 6,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 1,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 4,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "kekkon",
+        "name": "itonami 結婚",
+        "repo": "cloud-itonami/cloud-itonami-isic-9609",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "kotobascript",
+        "name": "KotobaScript",
+        "repo": "kotoba-lang/amu",
+        "domain": null,
+        "decompositionKind": "role-decomposed-program",
+        "declaredRoleCount": 3,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 6,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 1,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 4,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "manabi",
+        "name": "itonami 学び",
+        "repo": "cloud-itonami/cloud-itonami-isic-8542",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "mangaka",
+        "name": "mangaka",
+        "repo": "cloud-itonami/mangaka",
+        "domain": "mangaka.itonami.cloud",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "declaredRoleCount": 5,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 3,
+        "policyRefBoundEffectiveCount": 5,
+        "growthSupportOrStewardCount": 5,
+        "growthSupportOrStewardBoundCount": 5,
+        "roleClassCounts": {
+          "steward-memory": 5
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 5,
+          "approvalRequired": 10,
+          "blocked": 0,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "net-babiniku",
+        "name": "net babiniku",
+        "repo": "network-awai/net-babiniku",
+        "domain": "babiniku.net",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 9,
+        "authoredRoleCount": 6,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 1,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "role-cluster-support": 2,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 15,
+          "blocked": 4,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "net-kotobase",
+        "name": "net kotobase",
+        "repo": "net-kotobase/control-plane",
+        "domain": "kotobase.net",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 9,
+        "authoredRoleCount": 6,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 1,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 2,
+          "outreach-commerce": 1,
+          "role-cluster-support": 2,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 16,
+          "blocked": 8,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "network-isekai",
+        "name": "network isekai",
+        "repo": "network-awai/network-isekai",
+        "domain": "isekai.network",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 8,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 1,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "role-cluster-support": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 12,
+          "blocked": 3,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "nexus-x402",
+        "name": "nexus x402",
+        "repo": "network-awai/nexus-x402",
+        "domain": "x402.nexus",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 8,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 3,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 1,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 2,
+          "outreach-commerce": 1,
+          "role-cluster-support": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 1,
+          "approvalRequired": 16,
+          "blocked": 10,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "oppai-fans",
+        "name": "oppai.fans",
+        "repo": "network-awai/net-oppai-gen",
+        "domain": "oppai.fans",
+        "decompositionKind": "role-decomposed-startup",
+        "declaredRoleCount": 9,
+        "authoredRoleCount": 5,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 2,
+        "policyRefBoundEffectiveCount": 2,
+        "growthSupportOrStewardCount": 2,
+        "growthSupportOrStewardBoundCount": 2,
+        "roleClassCounts": {
+          "governance-stewardship": 3,
+          "infrastructure-craft": 3,
+          "role-cluster-support": 2,
+          "trust-safety": 1
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 13,
+          "blocked": 5,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "shigoto",
+        "name": "itonami 仕事",
+        "repo": "cloud-itonami/cloud-itonami-isic-7810",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "sumai",
+        "name": "itonami 住まい",
+        "repo": "cloud-itonami/cloud-itonami-isic-6810",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "tabi",
+        "name": "itonami 旅",
+        "repo": "cloud-itonami/cloud-itonami-isic-5510",
+        "domain": null,
+        "decompositionKind": "role-decomposed-vertical",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 0,
+        "templateFilledRoleCount": 4,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 5,
+        "policyRefBoundEffectiveCount": 0,
+        "growthSupportOrStewardCount": 0,
+        "growthSupportOrStewardBoundCount": 0,
+        "roleClassCounts": {
+          "governance-stewardship": 2,
+          "infrastructure-craft": 2
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 0,
+          "approvalRequired": 6,
+          "blocked": 1,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      },
+      {
+        "businessId": "yukkuri",
+        "name": "yukkuri",
+        "repo": "cloud-itonami/yukkuri",
+        "domain": "yukkuri.gftd.ai",
+        "decompositionKind": "work-decomposed-creative-ka",
+        "declaredRoleCount": 4,
+        "authoredRoleCount": 4,
+        "templateFilledRoleCount": 0,
+        "missingRoleCount": 0,
+        "absentDeclaredCount": 2,
+        "policyRefBoundEffectiveCount": 4,
+        "growthSupportOrStewardCount": 4,
+        "growthSupportOrStewardBoundCount": 4,
+        "roleClassCounts": {
+          "steward-memory": 4
+        },
+        "capabilityBoundaries": {
+          "voiceRequired": 3,
+          "approvalRequired": 9,
+          "blocked": 0,
+          "autonomousPublishRoles": []
+        },
+        "gaps": []
+      }
+    ],
+    "roles": [
+      {
+        "roleKey": "animeka/work-hagane",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-hagane",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-isekai",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-isekai",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-konbi",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-konbi",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-nyacat",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-nyacat",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-ramen",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-ramen",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-sakura",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-sakura",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-shiropico",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-shiropico",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "animeka/work-toshi",
+        "businessId": "animeka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-toshi",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/designer",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/director",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/engineer",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/financial-chief",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/marketer",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 1,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/product-manager",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/qa",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "app-aozora/supporter",
+        "businessId": "app-aozora",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "biyo/director",
+        "businessId": "biyo",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "biyo/engineer",
+        "businessId": "biyo",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "biyo/product-manager",
+        "businessId": "biyo",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "biyo/qa",
+        "businessId": "biyo",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "chuko-sha/director",
+        "businessId": "chuko-sha",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "chuko-sha/engineer",
+        "businessId": "chuko-sha",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "chuko-sha/product-manager",
+        "businessId": "chuko-sha",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "chuko-sha/qa",
+        "businessId": "chuko-sha",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/director",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/engineer",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/financial-chief",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/product-manager",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/qa",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/regulatory-guard",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "regulatory-guard",
+        "source": "authored",
+        "botRole": "compliance",
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/sales",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "sales",
+        "source": "template-filled",
+        "botRole": "sales",
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami-numbering/supporter",
+        "businessId": "cloud-itonami-numbering",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "supporter",
+        "source": "template-filled",
+        "botRole": "supporter",
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "template",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/designer",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "template-filled",
+        "botRole": "designer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/director",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/disk-maintainer",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "disk-maintainer",
+        "source": "authored",
+        "botRole": "operations",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/domain-steward",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "domain-steward",
+        "source": "authored",
+        "botRole": "operations",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/engineer",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/financial-chief",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/git-maintainer",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "git-maintainer",
+        "source": "authored",
+        "botRole": "operations",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/marketer",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "template-filled",
+        "botRole": "marketer",
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "template",
+        "capabilitySummary": {
+          "autonomous": 2,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/product-manager",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/qa",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 6,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/sales",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "sales",
+        "source": "template-filled",
+        "botRole": "sales",
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-itonami/supporter",
+        "businessId": "cloud-itonami",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "template-filled",
+        "botRole": "supporter",
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "template",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/ad-audience",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "ad-audience",
+        "source": "authored",
+        "botRole": "ad-audience",
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 3,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/ad-placement",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "ad-placement",
+        "source": "authored",
+        "botRole": "ad-placement",
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 4,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/ad-serving",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "ad-serving",
+        "source": "authored",
+        "botRole": "ad-serving",
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 3,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/designer",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "template-filled",
+        "botRole": "designer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/director",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/engineer",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/financial-chief",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/marketer",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "template-filled",
+        "botRole": "marketer",
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "template",
+        "capabilitySummary": {
+          "autonomous": 2,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/product-manager",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/qa",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/sales",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "sales",
+        "source": "template-filled",
+        "botRole": "sales",
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "cloud-murakumo/supporter",
+        "businessId": "cloud-murakumo",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "template-filled",
+        "botRole": "supporter",
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "template",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/cast-member",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "cast-member",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": true
+        },
+        "gaps": [
+          "autonomous-publish-capability"
+        ]
+      },
+      {
+        "roleKey": "club-shinshi/designer",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/director",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/engineer",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/financial-chief",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/kaizen-analyst",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "kaizen-analyst",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/marketer",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/producer",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "producer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": true
+        },
+        "gaps": [
+          "autonomous-publish-capability"
+        ]
+      },
+      {
+        "roleKey": "club-shinshi/product-manager",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/qa",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/sales",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "sales",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "club-shinshi/supporter",
+        "businessId": "club-shinshi",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "dougaka/episode-planner",
+        "businessId": "dougaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "episode-planner",
+        "source": "authored",
+        "botRole": "episode-planner",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "dougaka/qa",
+        "businessId": "dougaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "qa",
+        "source": "authored",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 6,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "dougaka/work-catalog",
+        "businessId": "dougaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-catalog",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/loop-gardener",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "loop-gardener",
+        "source": "authored",
+        "botRole": "evaluator",
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 2,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 3,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/radicle-github-bridge",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "radicle-github-bridge",
+        "source": "authored",
+        "botRole": "bridge",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/result-evaluator",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "result-evaluator",
+        "source": "authored",
+        "botRole": "evaluator",
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/revenue-growth-supervisor",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "revenue-growth-supervisor",
+        "source": "authored",
+        "botRole": "supervisor",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 3,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/toshokan-maturity-curator",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "toshokan-maturity-curator",
+        "source": "authored",
+        "botRole": "curator",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 3,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "etzhayyim/yabai-phishing-watch-curator",
+        "businessId": "etzhayyim",
+        "businessKind": "actor-decomposed-tamaki",
+        "roleKind": "yabai-phishing-watch-curator",
+        "source": "authored",
+        "botRole": "curator",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 3,
+          "approvalRequired": 0,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "gameka/work-survivors-zombie",
+        "businessId": "gameka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-survivors-zombie",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "gameka/work-survivors-zombie-mall",
+        "businessId": "gameka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-survivors-zombie-mall",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "hyakka/corpus-analyst",
+        "businessId": "hyakka",
+        "businessKind": "analysis-only-corpus",
+        "roleKind": "corpus-analyst",
+        "source": "authored",
+        "botRole": "corpus-analyst",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 4,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "inshoku/director",
+        "businessId": "inshoku",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "inshoku/engineer",
+        "businessId": "inshoku",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "inshoku/product-manager",
+        "businessId": "inshoku",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "inshoku/qa",
+        "businessId": "inshoku",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kbb-migration/director",
+        "businessId": "kbb-migration",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kbb-migration/engineer",
+        "businessId": "kbb-migration",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kbb-migration/qa",
+        "businessId": "kbb-migration",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kekkon/director",
+        "businessId": "kekkon",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kekkon/engineer",
+        "businessId": "kekkon",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kekkon/product-manager",
+        "businessId": "kekkon",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kekkon/qa",
+        "businessId": "kekkon",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kotobascript/director",
+        "businessId": "kotobascript",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kotobascript/engineer",
+        "businessId": "kotobascript",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "kotobascript/qa",
+        "businessId": "kotobascript",
+        "businessKind": "role-decomposed-program",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "manabi/director",
+        "businessId": "manabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "manabi/engineer",
+        "businessId": "manabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "manabi/product-manager",
+        "businessId": "manabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "manabi/qa",
+        "businessId": "manabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "mangaka/work-ghost-hacker",
+        "businessId": "mangaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-ghost-hacker",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "mangaka/work-ghostmass",
+        "businessId": "mangaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-ghostmass",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "mangaka/work-halfgram",
+        "businessId": "mangaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-halfgram",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "mangaka/work-yamainu",
+        "businessId": "mangaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-yamainu",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "mangaka/work-zankyo",
+        "businessId": "mangaka",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "work-zankyo",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/designer",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/director",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/engineer",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/financial-chief",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/kaizen-analyst",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "kaizen-analyst",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/marketer",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/product-manager",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/qa",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-babiniku/supporter",
+        "businessId": "net-babiniku",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/director",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 4,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/engineer",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/financial-chief",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/kaizen-analyst",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "kaizen-analyst",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/marketer",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/product-manager",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/qa",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/sales",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "sales",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "net-kotobase/supporter",
+        "businessId": "net-kotobase",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/designer",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/director",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/engineer",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/financial-chief",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/marketer",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/product-manager",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/qa",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "network-isekai/supporter",
+        "businessId": "network-isekai",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/director",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/engineer",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/financial-chief",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/marketer",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 1,
+          "approvalRequired": 1,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/product-manager",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/qa",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/sales",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "sales",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "outreach-commerce",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "nexus-x402/supporter",
+        "businessId": "nexus-x402",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/designer",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "designer",
+        "source": "template-filled",
+        "botRole": "designer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/director",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "director",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/engineer",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "engineer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/financial-chief",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "financial-chief",
+        "source": "template-filled",
+        "botRole": "financial-chief",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 2,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/marketer",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "marketer",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/product-manager",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/qa",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/supporter",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "supporter",
+        "source": "authored",
+        "botRole": null,
+        "wakuwakuRoleClass": "role-cluster-support",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-value-visibility",
+          "motif-existing-activity-support",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "oppai-fans/trust-safety",
+        "businessId": "oppai-fans",
+        "businessKind": "role-decomposed-startup",
+        "roleKind": "trust-safety",
+        "source": "authored",
+        "botRole": "trust-safety",
+        "wakuwakuRoleClass": "trust-safety",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-non-push-relationship"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 1,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "shigoto/director",
+        "businessId": "shigoto",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "shigoto/engineer",
+        "businessId": "shigoto",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "shigoto/product-manager",
+        "businessId": "shigoto",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "shigoto/qa",
+        "businessId": "shigoto",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "sumai/director",
+        "businessId": "sumai",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "sumai/engineer",
+        "businessId": "sumai",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "sumai/product-manager",
+        "businessId": "sumai",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "sumai/qa",
+        "businessId": "sumai",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "tabi/director",
+        "businessId": "tabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "director",
+        "source": "template-filled",
+        "botRole": "business-owner",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "tabi/engineer",
+        "businessId": "tabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "engineer",
+        "source": "template-filled",
+        "botRole": "engineer",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "tabi/product-manager",
+        "businessId": "tabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "product-manager",
+        "source": "template-filled",
+        "botRole": "product-manager",
+        "wakuwakuRoleClass": "governance-stewardship",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-value-visibility",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 3,
+          "voiceRequired": 0,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "tabi/qa",
+        "businessId": "tabi",
+        "businessKind": "role-decomposed-vertical",
+        "roleKind": "qa",
+        "source": "template-filled",
+        "botRole": "qa",
+        "wakuwakuRoleClass": "infrastructure-craft",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": null,
+        "policyRefSource": "none",
+        "capabilitySummary": {
+          "autonomous": 5,
+          "voiceRequired": 0,
+          "approvalRequired": 0,
+          "blocked": 1,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "yukkuri/channel-anime",
+        "businessId": "yukkuri",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "channel-anime",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "yukkuri/channel-cyber",
+        "businessId": "yukkuri",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "channel-cyber",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "yukkuri/channel-pachinko",
+        "businessId": "yukkuri",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "channel-pachinko",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 1,
+          "approvalRequired": 2,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      },
+      {
+        "roleKey": "yukkuri/channel-truecrime",
+        "businessId": "yukkuri",
+        "businessKind": "work-decomposed-creative-ka",
+        "roleKind": "channel-truecrime",
+        "source": "authored",
+        "botRole": "work-steward",
+        "wakuwakuRoleClass": "steward-memory",
+        "mappingStatus": "mapped",
+        "boundMotifIds": [
+          "motif-kando-kyokan",
+          "motif-kizuna-memory",
+          "motif-existing-activity-support",
+          "motif-field-spontaneity"
+        ],
+        "networkEffectPolicyRef": "awai.wellbecoming-network-effect.osdk.v1",
+        "policyRefSource": "authored",
+        "capabilitySummary": {
+          "autonomous": 4,
+          "voiceRequired": 0,
+          "approvalRequired": 3,
+          "blocked": 0,
+          "autonomousPublish": false
+        },
+        "gaps": []
+      }
+    ],
+    "gaps": [
+      {
+        "code": "autonomous-publish-capability",
+        "businessId": "club-shinshi",
+        "roleKey": "club-shinshi/cast-member",
+        "detail": "club-shinshi/cast-member declares :content.publish :autonomous (verify narrow fiction/factory exception against fleet ceiling)"
+      },
+      {
+        "code": "autonomous-publish-capability",
+        "businessId": "club-shinshi",
+        "roleKey": "club-shinshi/producer",
+        "detail": "club-shinshi/producer declares :content.publish :autonomous (verify narrow fiction/factory exception against fleet ceiling)"
+      }
+    ],
+    "motifs": [
+      {
+        "motifId": "motif-kando-kyokan",
+        "labelJa": "感動/共感創造",
+        "labelEn": "Emotional resonance and shared meaning creation",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (感動・共感起点の価値創出)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-0022",
+          "ADR-2611071400"
+        ],
+        "boundRoleClasses": [
+          "steward-memory",
+          "role-cluster-support",
+          "outreach-commerce"
+        ],
+        "forbiddenCounterpart": "Paid endorsement scripts or manufactured viral outrage",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "motifId": "motif-kizuna-memory",
+        "labelJa": "絆と顧客記憶",
+        "labelEn": "Bond continuity and relationship memory",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (絆・顧客記憶の継続)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-0093",
+          "ADR-2611071400",
+          "ADR-2606272100"
+        ],
+        "boundRoleClasses": [
+          "steward-memory",
+          "role-cluster-support"
+        ],
+        "forbiddenCounterpart": "Off-device PII dossiers, surveillance CRM, or attendance-minted ties",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "motifId": "motif-value-visibility",
+        "labelJa": "価値の可視化",
+        "labelEn": "Outcome value visibility without ranking",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (価値の伝達と可視化)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-2608082300",
+          "ADR-2611071400"
+        ],
+        "boundRoleClasses": [
+          "role-cluster-support",
+          "trust-safety",
+          "governance-stewardship"
+        ],
+        "forbiddenCounterpart": "Public leaderboards, cohort percentiles, or individual trust/credit ranking (G8)",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "motifId": "motif-existing-activity-support",
+        "labelJa": "既存活動支援",
+        "labelEn": "Zero-disruption support for existing activities",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (既存の商い・活動に寄り添う支援)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-0034",
+          "ADR-2608090200"
+        ],
+        "boundRoleClasses": [
+          "steward-memory",
+          "role-cluster-support"
+        ],
+        "forbiddenCounterpart": "Forced migration, platform lock-in, or exit penalties",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "motifId": "motif-non-push-relationship",
+        "labelJa": "押し売りしない関係",
+        "labelEn": "Non-push, invitational, freely withdrawable relationship",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (押し売り・強引な販促をしない関係性)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-0022",
+          "ADR-2608090200",
+          "ADR-2611071400"
+        ],
+        "boundRoleClasses": [
+          "role-cluster-support",
+          "trust-safety",
+          "outreach-commerce"
+        ],
+        "forbiddenCounterpart": "Referral bounties, dark-pattern retention, lock-in exit penalties, or minor targeting",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "motifId": "motif-field-spontaneity",
+        "labelJa": "現場/仲間の自発性",
+        "labelEn": "Frontline and peer spontaneity with role-steward separation",
+        "sourceConceptRef": "小阪裕司「わくわく系マーケティング」概念参照 (現場の工夫と仲間の自発的実践)",
+        "provenance": "external-concept-adaptation",
+        "empiricalPrimaryMeasurement": false,
+        "adrConstraintIds": [
+          "ADR-2611071400",
+          "ADR-0022"
+        ],
+        "boundRoleClasses": [
+          "steward-memory",
+          "governance-stewardship",
+          "infrastructure-craft"
+        ],
+        "forbiddenCounterpart": "Top-down quota enforcement, peer discipline scoring, or unpaid extraction",
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      }
+    ],
+    "auditDigest": "7d4c2c70656a8f8e177ce01e80941737d40358d7c8c464d206444a5cf2714f0d"
+  }
+}

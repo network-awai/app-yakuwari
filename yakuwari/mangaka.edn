@@ -10,10 +10,17 @@
 ;;
 ;; Every steward is :max 1. Two agents editing one title's continuity is the
 ;; failure this decomposition exists to prevent; scaling out would restore it.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): all 5 work stewards below
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged: :voice-required publish, :approval-required
+;; integrate/deploy).
 
 [{:yakuwari/id :mangaka/work-yamainu
   :yakuwari/business :mangaka
   :yakuwari/project "cloud-itonami/mangaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 山犬と硯 forward one installment at a time. At 12 published parts it is
    the longest-running title in the catalog, so the binding constraint is
@@ -40,6 +47,7 @@
  {:yakuwari/id :mangaka/work-zankyo
   :yakuwari/business :mangaka
   :yakuwari/project "cloud-itonami/mangaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 残響のカルテット forward. Nine parts published. The title names a
    quartet, so the recurring risk is an ensemble thinning to whoever was
@@ -63,6 +71,7 @@
  {:yakuwari/id :mangaka/work-halfgram
   :yakuwari/business :mangaka
   :yakuwari/project "cloud-itonami/mangaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 0.5グラムの宇宙 forward. Eight parts published. Report what the title
    is actually about from the published pages rather than from its premise
@@ -86,6 +95,7 @@
  {:yakuwari/id :mangaka/work-ghostmass
   :yakuwari/business :mangaka
   :yakuwari/project "cloud-itonami/mangaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry 幽霊の質量 forward. Five parts published — the shortest run with a
    real readership, which makes the open question whether it continues at
@@ -109,6 +119,7 @@
  {:yakuwari/id :mangaka/work-ghost-hacker
   :yakuwari/business :mangaka
   :yakuwari/project "cloud-itonami/mangaka"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Carry Ghost Hacker forward. It is the newest title and the only one whose
    slugs carry an ARC rather than a running number (gh-arc0-1-v11), so the

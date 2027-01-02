@@ -1,0 +1,507 @@
+{
+  "receiptDate": "2027-01-02",
+  "wave": "7b",
+  "issue": "AWAI-5225",
+  "parentIssue": "AWAI-5219",
+  "ledger": "AWAI-5196",
+  "botItem": 1959,
+  "handanScope": "codex:AWAI-5225",
+  "baseCommit": "da6c0ca6166c1ac5b100e86553928bfa0b2d9c0e",
+  "pr28Reference": {
+    "prNumber": 28,
+    "evidenceFile": "docs/evidence/implicit-contract-audit-20270102.json",
+    "auditDigest": "c752eb71c856603129e1baedeec72570ec8c19bcd002dfe9b2e5dc6ce08a17ac"
+  },
+  "canonicalConflictPairCatalog": {
+    "sales-vs-financial-chief": {
+      "partyRoles": [
+        "sales",
+        "financial-chief"
+      ],
+      "exampleBusinesses": [
+        "club-shinshi",
+        "cloud-itonami",
+        "cloud-murakumo",
+        "net-kotobase",
+        "nexus-x402"
+      ],
+      "sourceRef": "PR #28 audit2Ostrom8 (#6) + businesses.edn"
+    },
+    "ad-placement-vs-ad-audience": {
+      "partyRoles": [
+        "ad-placement",
+        "ad-audience"
+      ],
+      "exampleBusinesses": [
+        "cloud-murakumo"
+      ],
+      "sourceRef": "PR #28 audit2Ostrom8 (#6) + businesses.edn"
+    },
+    "marketer-vs-trust-safety": {
+      "partyRoles": [
+        "marketer",
+        "trust-safety"
+      ],
+      "exampleBusinesses": [
+        "oppai-fans"
+      ],
+      "sourceRef": "PR #28 audit2Ostrom8 (#6) + businesses.edn"
+    },
+    "contested-blocked-hold": {
+      "partyRoles": [
+        "role",
+        "fleet/authority"
+      ],
+      "exampleBusinesses": [
+        "dougaka",
+        "hyakka"
+      ],
+      "sourceRef": "PR #28 audit2Ostrom8 (#6) + fleet.edn (:cross-business / :blocked)"
+    },
+    "contested-ceiling-narrowing": {
+      "partyRoles": [
+        "role",
+        "fleet/capability-ceiling"
+      ],
+      "exampleBusinesses": [
+        "club-shinshi"
+      ],
+      "sourceRef": "PR #28 audit2Ostrom8 (#6) + src/awai/registry.cljk ceiling-narrowings"
+    }
+  },
+  "postContractReport": {
+    "ok": true,
+    "schema": "awai.ostrom-governance-contracts.osdk.v1",
+    "repo": "network-awai/app-yakuwari",
+    "issue": "AWAI-5225",
+    "parentIssue": "AWAI-5219",
+    "ledger": "AWAI-5196",
+    "botItem": 1959,
+    "handanScope": "codex:AWAI-5225",
+    "expectedPr28AuditDigest": "c752eb71c856603129e1baedeec72570ec8c19bcd002dfe9b2e5dc6ce08a17ac",
+    "observedPr28AuditDigest": "c752eb71c856603129e1baedeec72570ec8c19bcd002dfe9b2e5dc6ce08a17ac",
+    "baselineDigestMatched": true,
+    "authorityInvariants": {
+      "proposalOnly": true,
+      "grantsAuthority": false,
+      "dataEqualsAuthority": false
+    },
+    "referencedAdrs": [
+      "ADR-2608130100",
+      "ADR-0093",
+      "ADR-0022",
+      "ADR-2608090200",
+      "ADR-2611071400"
+    ],
+    "summary": {
+      "pr28StatusCounts": {
+        "evidenced-in-repo": 2,
+        "partial-contract-only": 3,
+        "missing-gap": 3
+      },
+      "osdkContractDefinedCount": 3,
+      "osdkContractDefinedIds": [
+        "collective-choice",
+        "graduated-sanctions",
+        "conflict-resolution"
+      ],
+      "liveEnactedNewContractsCount": 0,
+      "liveJournalCurrentEntries": 0,
+      "liveJournalProposalsEntries": 0,
+      "liveJournalRunsExists": false,
+      "liveOverallHonestCounts": {
+        "evidenced-in-repo": 2,
+        "partial-contract-only": 3,
+        "missing-gap": 3
+      }
+    },
+    "principles": [
+      {
+        "principleNumber": 1,
+        "principleId": "clearly-defined-boundaries",
+        "labelJa": "明確な境界",
+        "pr28Status": "evidenced-in-repo",
+        "osdkContractStatus": "not-added-in-wave7b",
+        "liveEnactmentStatus": "existing-repo-baseline",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": null,
+        "honestRemainingGap": "5 authored roles have 0 explicit non-autonomous EDN capability gates (cloud-itonami/disk-maintainer, cloud-itonami/domain-steward, cloud-itonami/git-maintainer, club-shinshi/cast-member, club-shinshi/producer). / Upstream schema validator (kotoba-lang/yakuwari yakuwari.spec/validate) is referenced externally and not vendored locally."
+      },
+      {
+        "principleNumber": 2,
+        "principleId": "congruence-local-conditions",
+        "labelJa": "地域条件・費用便益の適合",
+        "pr28Status": "partial-contract-only",
+        "osdkContractStatus": "not-added-in-wave7b",
+        "liveEnactmentStatus": "existing-repo-baseline",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": null,
+        "honestRemainingGap": "settle-window-days (14) is a uniform contract default (contract-default-from-AWAI-5196-and-ADR-2606272100), not empirically calibrated per business. / coordination-overhead-per-active (0.18) is a uniform contract default (contract-default-from-AWAI-5196-and-ADR-2606272100), not empirically calibrated per business. / workforce.edn scales all role cadences by a single fleet-wide factor k=5.7 rather than per-business local demand measurements."
+      },
+      {
+        "principleNumber": 3,
+        "principleId": "collective-choice",
+        "labelJa": "集合的選択への参加",
+        "pr28Status": "missing-gap",
+        "osdkContractStatus": "contract-defined-in-osdk",
+        "liveEnactmentStatus": "not-enacted-0-live-records",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": "evaluateCollectiveChoiceTransition",
+        "honestRemainingGap": "EDN collective-choice schema=false; journal/proposals.edn entries=0. Contract exists only in osdk/ (requires owner enactment outside OSDK)."
+      },
+      {
+        "principleNumber": 4,
+        "principleId": "monitoring",
+        "labelJa": "監視・監査記録",
+        "pr28Status": "partial-contract-only",
+        "osdkContractStatus": "not-added-in-wave7b",
+        "liveEnactmentStatus": "existing-repo-baseline",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": null,
+        "honestRemainingGap": "journal/current.edn is empty (0 bytes, 0 entries) — zero committed live monitoring observations. / journal/runs.edn is absent (no live dispatch run records observed in repo). / journal/README.md explicitly states DataLad/B2 rollover is not implemented yet."
+      },
+      {
+        "principleNumber": 5,
+        "principleId": "graduated-sanctions",
+        "labelJa": "段階的制裁",
+        "pr28Status": "missing-gap",
+        "osdkContractStatus": "contract-defined-in-osdk",
+        "liveEnactmentStatus": "not-enacted-0-live-records",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": "evaluateGraduatedSanction",
+        "honestRemainingGap": "EDN sanction ladder=false; journal/current.edn entries=0. fleet.edn :queued-grace-ms (900000 ms) remains report-only."
+      },
+      {
+        "principleNumber": 6,
+        "principleId": "conflict-resolution",
+        "labelJa": "紛争解決メカニズム",
+        "pr28Status": "missing-gap",
+        "osdkContractStatus": "contract-defined-in-osdk",
+        "liveEnactmentStatus": "not-enacted-0-live-records",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": "evaluateDisputeTransition",
+        "honestRemainingGap": "EDN dispute-resolution venue=false; journal/current.edn entries=0. Contract exists only in osdk/."
+      },
+      {
+        "principleNumber": 7,
+        "principleId": "rights-to-organize",
+        "labelJa": "自治組織権の承認",
+        "pr28Status": "partial-contract-only",
+        "osdkContractStatus": "not-added-in-wave7b",
+        "liveEnactmentStatus": "existing-repo-baseline",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": null,
+        "honestRemainingGap": "fleet.edn centralizes legal authority under one principal (AWAI Network, L.L.C.) with no in-repo local charter recognition rule for member-organized subgroups. / No executable exit-with-data federation protocol exists in app-yakuwari EDN definitions."
+      },
+      {
+        "principleNumber": 8,
+        "principleId": "nested-enterprises",
+        "labelJa": "入れ子型統治",
+        "pr28Status": "evidenced-in-repo",
+        "osdkContractStatus": "not-added-in-wave7b",
+        "liveEnactmentStatus": "existing-repo-baseline",
+        "liveJournalRecords": 0,
+        "contractEntrypoint": null,
+        "honestRemainingGap": "Cross-repo links to app-moyoshi (ADR-2606272100) are contract-bound-local-only (liveCrossRepoRpc=false) without automated multi-layer reconciliation receipts."
+      }
+    ],
+    "violations": [],
+    "postContractAuditDigest": "7dab0205b447d547445ead18bce936783d6e501225ebd661957e392385564e12"
+  },
+  "referenceEvaluations": [
+    {
+      "caseId": "collective-choice-pos-ratified-proposal",
+      "polarity": "positive-control",
+      "receipt": {
+        "ok": true,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "collective-choice",
+        "principleNumber": 3,
+        "decision": "transition-accepted",
+        "proposalId": "prop-club-shinshi-publish-split-001",
+        "businessId": "club-shinshi",
+        "targetRuleRef": "yakuwari/club-shinshi.edn:content.publish",
+        "proposerRoleKey": "club-shinshi/producer",
+        "fromState": "quorum-check",
+        "toState": "ratified-proposal",
+        "quorum": {
+          "affectedRoleCount": 4,
+          "participatingAffectedCount": 4,
+          "participationRatio": 1,
+          "minAffectedQuorumRatio": 0.6,
+          "quorumMet": true,
+          "approveCount": 3,
+          "rejectCount": 1,
+          "abstainCount": 0,
+          "nonProposerApproveCount": 2,
+          "approvalRatioOfVoting": 0.75,
+          "minApprovalRatioOfVoting": 0.6667,
+          "minDistinctApprovers": 2,
+          "approvalThresholdMet": true,
+          "excludedUninvolvedVoters": [
+            "club-shinshi/sales"
+          ],
+          "excludedUninvolvedPoolRoles": [
+            "club-shinshi/designer",
+            "club-shinshi/engineer",
+            "club-shinshi/sales"
+          ]
+        },
+        "dissentNotes": [
+          "Keep outward corporate publish strictly :voice-required.",
+          "club-shinshi/kaizen-analyst: Wait for live journal narrowing receipts first."
+        ],
+        "deliberationNoteCount": 1,
+        "enactmentStatus": "proposal-only-pending-owner-enactment",
+        "requiresOwner": true,
+        "violations": [],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "a93f9951dc7532e14e86cd9f0d8c74b42d7eab0f99358121ab27edeb2b4e3ec6"
+      }
+    },
+    {
+      "caseId": "collective-choice-neg-self-ratification",
+      "polarity": "negative-control",
+      "receipt": {
+        "ok": false,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "collective-choice",
+        "principleNumber": 3,
+        "decision": "transition-blocked",
+        "proposalId": "prop-solo-self-ratify-blocked",
+        "businessId": "club-shinshi",
+        "targetRuleRef": "yakuwari/club-shinshi.edn:content.publish",
+        "proposerRoleKey": "club-shinshi/producer",
+        "fromState": "quorum-check",
+        "toState": "ratified-proposal",
+        "quorum": {
+          "affectedRoleCount": 1,
+          "participatingAffectedCount": 1,
+          "participationRatio": 1,
+          "minAffectedQuorumRatio": 0.6,
+          "quorumMet": true,
+          "approveCount": 1,
+          "rejectCount": 0,
+          "abstainCount": 0,
+          "nonProposerApproveCount": 0,
+          "approvalRatioOfVoting": 1,
+          "minApprovalRatioOfVoting": 0.6667,
+          "minDistinctApprovers": 2,
+          "approvalThresholdMet": false,
+          "excludedUninvolvedVoters": [],
+          "excludedUninvolvedPoolRoles": []
+        },
+        "dissentNotes": [],
+        "deliberationNoteCount": 0,
+        "enactmentStatus": "not-ratified",
+        "requiresOwner": true,
+        "violations": [
+          {
+            "code": "SELF_RATIFICATION_BLOCKED",
+            "field": "votes",
+            "principle": "collective-choice",
+            "source": "awai.ostrom-governance-contracts.osdk.v1",
+            "message": "Proposer cannot self-ratify a rule amendment; at least one distinct non-proposer affected role must approve."
+          },
+          {
+            "code": "INSUFFICIENT_DISTINCT_APPROVERS",
+            "field": "votes",
+            "principle": "collective-choice",
+            "source": "awai.ostrom-governance-contracts.osdk.v1",
+            "message": "Distinct approvals (1) below required minimum (2)."
+          }
+        ],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "07d9cacf1f5409a12dacfb076326d89690d1a5d99ac934f750e98ca0ea83257e"
+      }
+    },
+    {
+      "caseId": "graduated-sanctions-pos-stale-queue-warning",
+      "polarity": "positive-control",
+      "receipt": {
+        "ok": true,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "graduated-sanctions",
+        "principleNumber": 5,
+        "decision": "sanction-proposed",
+        "subjectRoleKey": "cloud-itonami/engineer",
+        "businessId": "cloud-itonami",
+        "currentStep": "none",
+        "proposedStep": "warning",
+        "requestedTargetStep": null,
+        "weightedActiveScore": 0,
+        "activeOffenseCount": 0,
+        "decayedOffenseIds": [],
+        "criticalSecurityBypassApplied": false,
+        "staleQueueObservation": {
+          "queuedGraceMs": 900000,
+          "queuedAgeMs": 900000,
+          "staleDetected": true,
+          "informationalOnly": true,
+          "autoReapPermitted": false,
+          "proposedAction": "warning"
+        },
+        "nonMonetaryInvariant": true,
+        "wellbecomingSeparated": true,
+        "enactedInFleetEdn": false,
+        "requiresOwner": false,
+        "violations": [],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "d7495f22278a9d83c31fb60071cd87a637f5bd355198e60761474e770b42f8d3"
+      }
+    },
+    {
+      "caseId": "graduated-sanctions-neg-minor-instant-revocation",
+      "polarity": "negative-control",
+      "receipt": {
+        "ok": false,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "graduated-sanctions",
+        "principleNumber": 5,
+        "decision": "sanction-blocked",
+        "subjectRoleKey": "club-shinshi/marketer",
+        "businessId": "club-shinshi",
+        "currentStep": "none",
+        "proposedStep": "revocation",
+        "requestedTargetStep": "revocation",
+        "weightedActiveScore": 1,
+        "activeOffenseCount": 1,
+        "decayedOffenseIds": [],
+        "criticalSecurityBypassApplied": false,
+        "staleQueueObservation": null,
+        "nonMonetaryInvariant": true,
+        "wellbecomingSeparated": true,
+        "enactedInFleetEdn": false,
+        "requiresOwner": true,
+        "violations": [
+          {
+            "code": "MINOR_OFFENSE_INSTANT_REVOCATION_BLOCKED",
+            "field": "requestedTargetStep",
+            "principle": "graduated-sanctions",
+            "source": "awai.ostrom-governance-contracts.osdk.v1",
+            "message": "Requested step \"revocation\" exceeds proportional ladder ceiling \"warning\" (score=1, severity=minor)."
+          }
+        ],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "7b65c26b9399589f0734feb49657b94ce78342ea5b32038da63766f81e7791aa"
+      }
+    },
+    {
+      "caseId": "graduated-sanctions-neg-g8-wellbecoming-slowdown",
+      "polarity": "negative-control",
+      "receipt": {
+        "ok": false,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "graduated-sanctions",
+        "principleNumber": 5,
+        "decision": "sanction-blocked",
+        "subjectRoleKey": "app-aozora/supporter",
+        "businessId": "app-aozora",
+        "currentStep": "none",
+        "proposedStep": "warning",
+        "requestedTargetStep": null,
+        "weightedActiveScore": 1,
+        "activeOffenseCount": 1,
+        "decayedOffenseIds": [],
+        "criticalSecurityBypassApplied": false,
+        "staleQueueObservation": null,
+        "nonMonetaryInvariant": true,
+        "wellbecomingSeparated": true,
+        "enactedInFleetEdn": false,
+        "requiresOwner": false,
+        "violations": [
+          {
+            "code": "WELLBECOMING_NON_PUNITIVE_EXCLUDED",
+            "field": "isHumanWellbecomingSlowdown",
+            "principle": "graduated-sanctions",
+            "source": "ADR-2611071400 (AWAI-4546 G2/G3/G8)",
+            "message": "Human wellbecoming slowdowns/rest/recovery are opt-in, non-comparative, and non-punitive — rejected from sanction ladder."
+          }
+        ],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "e7b6a677ad42527a24c9702f375148cce4df3a14b3926199c6b381f50a02e731"
+      }
+    },
+    {
+      "caseId": "conflict-resolution-pos-sales-vs-fin-appealed",
+      "polarity": "positive-control",
+      "receipt": {
+        "ok": true,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "conflict-resolution",
+        "principleNumber": 6,
+        "decision": "dispute-transition-accepted",
+        "caseId": "disp-sales-vs-fin-001",
+        "businessId": "club-shinshi",
+        "conflictPattern": "sales-vs-financial-chief",
+        "contestedRef": "club-shinshi pricing exception request for named prospect",
+        "fromState": "determination-proposed",
+        "toState": "appealed",
+        "recusedPartySet": [
+          "club-shinshi/financial-chief",
+          "club-shinshi/producer",
+          "club-shinshi/sales"
+        ],
+        "appealWindowMs": 604800000,
+        "appealWindowStatus": "within-window",
+        "auditTrailDepth": 1,
+        "auditTrailDigest": "e881fa3399b0b04a18e4cf47f8bf9edeb3b4f5657a40e77db4f9dd2542288f55",
+        "requiresOwner": true,
+        "violations": [],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "e99ca636f54147b12881ba8c54c3cbb55dd4b625e168761e2d9252378d32f599"
+      }
+    },
+    {
+      "caseId": "conflict-resolution-neg-conflicted-self-adjudication",
+      "polarity": "negative-control",
+      "receipt": {
+        "ok": false,
+        "schema": "awai.ostrom-governance-contracts.osdk.v1",
+        "principle": "conflict-resolution",
+        "principleNumber": 6,
+        "decision": "dispute-transition-blocked",
+        "caseId": "disp-recusal-blocked-001",
+        "businessId": "oppai-fans",
+        "conflictPattern": "marketer-vs-trust-safety",
+        "contestedRef": "oppai-fans campaign targeting boundary",
+        "fromState": "triaged",
+        "toState": "determination-proposed",
+        "recusedPartySet": [
+          "oppai-fans/marketer",
+          "oppai-fans/trust-safety"
+        ],
+        "appealWindowMs": 604800000,
+        "appealWindowStatus": "not-applicable",
+        "auditTrailDepth": 1,
+        "auditTrailDigest": "df3e308da1cffb1c5cdb0db503ec975ea03078235fada4bb331bc3e0c184e5c6",
+        "requiresOwner": true,
+        "violations": [
+          {
+            "code": "CONFLICTED_PARTY_RECUSAL_VIOLATION",
+            "field": "adjudicatorRoleKey",
+            "principle": "conflict-resolution",
+            "source": "awai.ostrom-governance-contracts.osdk.v1",
+            "message": "Conflicted party \"oppai-fans/marketer\" cannot self-adjudicate (strict recusal)."
+          }
+        ],
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false,
+        "receiptDigest": "a492c6ba4b8e504155842f14875d8aeac07f9e007240a38f721ae26177dbd153"
+      }
+    }
+  ]
+}

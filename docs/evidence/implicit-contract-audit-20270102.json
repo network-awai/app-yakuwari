@@ -1,0 +1,1636 @@
+{
+  "receiptDate": "2027-01-02",
+  "wave": "6a",
+  "issue": "AWAI-5219",
+  "parentIssue": "AWAI-5198",
+  "ledger": "AWAI-5196",
+  "jun1848Ref": "JUN-1848",
+  "botItem": 1918,
+  "handanScope": "codex:AWAI-5219",
+  "baseCommit": "80d3f7a19029f6572ab50661e6ebf471b283c33a",
+  "report": {
+    "schema": "awai.implicit-contract-audit.osdk.v1",
+    "repo": "network-awai/app-yakuwari",
+    "issue": "AWAI-5219",
+    "parentIssue": "AWAI-5198",
+    "ledger": "AWAI-5196",
+    "jun1848Ref": "JUN-1848",
+    "botItem": 1918,
+    "handanScope": "codex:AWAI-5219",
+    "baseWakuwakuAuditDigest": "7d4c2c70656a8f8e177ce01e80941737d40358d7c8c464d206444a5cf2714f0d",
+    "authorityInvariants": {
+      "proposalOnly": true,
+      "grantsAuthority": false,
+      "dataEqualsAuthority": false
+    },
+    "observableSignals": {
+      "fleetHasCapabilityCeiling": true,
+      "fleetHasCrossBusinessBlocked": true,
+      "fleetHasPrincipal": true,
+      "fleetHasGlobalWip": true,
+      "fleetHasJournalConfig": true,
+      "fleetHasTieBreak": false,
+      "fleetContentPublishCeilingVoiceRequired": true,
+      "registryHasCeilingNarrowings": true,
+      "loopHasObserve": true,
+      "repositoryRulesHasAuthorityLibrary": true,
+      "constantsHasCrossOntologyLinks": true,
+      "journalCurrentBytes": 0,
+      "journalCurrentEntries": 0,
+      "journalProposalsBytes": 58,
+      "journalProposalsEntries": 0,
+      "journalRunsExists": false,
+      "journalRolloverNotImplemented": true,
+      "profilesDeclaresIgnoredRunnersNote": true,
+      "profilesByKeyCount": 9,
+      "workforceDeclaresCadenceDivergenceNote": true,
+      "businessesHasOrganizationTenantSplit": true,
+      "hasGraduatedSanctionLadderInEdn": false,
+      "hasCollectiveChoiceRuleInEdn": false,
+      "hasConflictResolutionVenueInEdn": false,
+      "hasPerBusinessEmpiricalOverheadMeasurement": false,
+      "hasPerBusinessEmpiricalSettleWindowMeasurement": false,
+      "etzhayyimParityTestExists": true
+    },
+    "audit1FormVsUse": {
+      "summary": {
+        "totalBusinesses": 27,
+        "totalDeclaredRoles": 162,
+        "totalTemplateFilledRoles": 83,
+        "totalAuthoredRoles": 79,
+        "totalEffectiveRoles": 162,
+        "totalMissingRoles": 0,
+        "totalDeclaredAbsentRoles": 85,
+        "totalCapabilityGatedRoles": 157,
+        "totalZeroGateRoles": 5,
+        "totalAutonomousPublishExceptions": 2,
+        "overallOverrideRatio": 0.4877,
+        "divergenceRiskCounts": {
+          "high": 8,
+          "moderate": 7,
+          "low": 2,
+          "template-pure": 10
+        }
+      },
+      "zeroGateRoles": [
+        "cloud-itonami/disk-maintainer",
+        "cloud-itonami/domain-steward",
+        "cloud-itonami/git-maintainer",
+        "club-shinshi/cast-member",
+        "club-shinshi/producer"
+      ],
+      "autonomousPublishExceptionRoles": [
+        "club-shinshi/cast-member",
+        "club-shinshi/producer"
+      ],
+      "documentedDivergences": [
+        {
+          "divergenceId": "div-fleet-ceiling-vs-autonomous-publish",
+          "category": "ceiling-vs-role-text",
+          "sourceRef": "fleet.edn (:content.publish :voice-required) vs yakuwari/club-shinshi.edn (ADR-2608291800)",
+          "formStatement": "club-shinshi/cast-member and producer declare :content.publish :autonomous in yakuwari/club-shinshi.edn.",
+          "useReality": "fleet.edn caps :content.publish at :voice-required via awai.registry/ceilinged-policy (strictest-of), narrowing runtime authority while the role EDN text still reads :autonomous.",
+          "affectedRoles": [
+            "club-shinshi/cast-member",
+            "club-shinshi/producer"
+          ],
+          "severity": "high"
+        },
+        {
+          "divergenceId": "div-prose-passkey-vs-edn-autonomous",
+          "category": "prose-gate-vs-edn-decision",
+          "sourceRef": "yakuwari/cloud-itonami.edn (:cloud-itonami/domain-steward)",
+          "formStatement": "EDN :yakuwari/capabilities marks :domain.approved-proposal.commit as :autonomous (0 explicit non-autonomous gates on the role).",
+          "useReality": "Enforcing human Passkey approval relies on an external host check (authority.api) described only in :note prose rather than an EDN :approval-required gate.",
+          "affectedRoles": [
+            "cloud-itonami/domain-steward"
+          ],
+          "severity": "moderate"
+        },
+        {
+          "divergenceId": "div-declared-runners-vs-profile-default",
+          "category": "declared-runner-vs-profile-default",
+          "sourceRef": "profiles.edn (:awai.profiles/by-role {} and :awai.profiles/by-key)",
+          "formStatement": "Role files declare :yakuwari/runners (:claude / :codex) across 63 roles.",
+          "useReality": "profiles.edn documents that the fleet never reads :yakuwari/runners and resolves roles to :default (murakumo-main) except 9 explicit by-key entries.",
+          "affectedRoles": [],
+          "severity": "moderate"
+        },
+        {
+          "divergenceId": "div-declared-cadence-vs-scheduler-reality",
+          "category": "declared-cadence-vs-scheduler-reality",
+          "sourceRef": "workforce.edn (:bot/cadence-minutes header note)",
+          "formStatement": "workforce.edn templates encode numeric :bot/cadence-minutes per role tier (85 / 340 / 2035 min).",
+          "useReality": "Under resident max-active 2, the scheduler governs actual execution interval via resident-job.next-run-at rather than declared cadence values.",
+          "affectedRoles": [],
+          "severity": "informational"
+        },
+        {
+          "divergenceId": "div-declared-journal-vs-empty-log",
+          "category": "declared-journal-vs-empty-log",
+          "sourceRef": "fleet.edn (:awai.fleet/journal) vs journal/current.edn & journal/proposals.edn",
+          "formStatement": "fleet.edn and journal/README.md declare an append-only tick journal and proposals index with 4 MiB rollover.",
+          "useReality": "Observed 0 bytes (0 entries) in journal/current.edn, 58 bytes (0 entries) in journal/proposals.edn, journal/runs.edn exists=false, and rollover is documented as not implemented yet.",
+          "affectedRoles": [],
+          "severity": "high"
+        }
+      ],
+      "businesses": [
+        {
+          "businessId": "animeka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "declaredRoleCount": 8,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 8,
+          "absentDeclaredCount": 2,
+          "capabilityGatedRoleCount": 8,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "app-aozora",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 8,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 1,
+          "capabilityGatedRoleCount": 8,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.625,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "biyo",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "chuko-sha",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "cloud-itonami",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 12,
+          "templateFilledRoleCount": 7,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 0,
+          "capabilityGatedRoleCount": 9,
+          "zeroGateRoleCount": 3,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.4167,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "cloud-itonami-numbering",
+          "decompositionKind": "role-decomposed-program",
+          "declaredRoleCount": 8,
+          "templateFilledRoleCount": 7,
+          "authoredRoleCount": 1,
+          "absentDeclaredCount": 2,
+          "capabilityGatedRoleCount": 8,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.125,
+          "divergenceRiskBand": "low"
+        },
+        {
+          "businessId": "cloud-murakumo",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 12,
+          "templateFilledRoleCount": 9,
+          "authoredRoleCount": 3,
+          "absentDeclaredCount": 0,
+          "capabilityGatedRoleCount": 12,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.25,
+          "divergenceRiskBand": "low"
+        },
+        {
+          "businessId": "club-shinshi",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 12,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 9,
+          "absentDeclaredCount": 0,
+          "capabilityGatedRoleCount": 10,
+          "zeroGateRoleCount": 2,
+          "autonomousPublishCount": 2,
+          "autonomousPublishRoles": [
+            "club-shinshi/cast-member",
+            "club-shinshi/producer"
+          ],
+          "overrideRatio": 0.75,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "dougaka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "declaredRoleCount": 3,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 3,
+          "absentDeclaredCount": 3,
+          "capabilityGatedRoleCount": 3,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "etzhayyim",
+          "decompositionKind": "actor-decomposed-tamaki",
+          "declaredRoleCount": 6,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 6,
+          "absentDeclaredCount": 4,
+          "capabilityGatedRoleCount": 6,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "gameka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "declaredRoleCount": 2,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 2,
+          "absentDeclaredCount": 2,
+          "capabilityGatedRoleCount": 2,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "hyakka",
+          "decompositionKind": "analysis-only-corpus",
+          "declaredRoleCount": 1,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 1,
+          "absentDeclaredCount": 8,
+          "capabilityGatedRoleCount": 1,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "inshoku",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "kbb-migration",
+          "decompositionKind": "role-decomposed-program",
+          "declaredRoleCount": 3,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 6,
+          "capabilityGatedRoleCount": 3,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "kekkon",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "kotobascript",
+          "decompositionKind": "role-decomposed-program",
+          "declaredRoleCount": 3,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 6,
+          "capabilityGatedRoleCount": 3,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "manabi",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "mangaka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "declaredRoleCount": 5,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 3,
+          "capabilityGatedRoleCount": 5,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        },
+        {
+          "businessId": "net-babiniku",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 9,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 6,
+          "absentDeclaredCount": 1,
+          "capabilityGatedRoleCount": 9,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.6667,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "net-kotobase",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 9,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 6,
+          "absentDeclaredCount": 1,
+          "capabilityGatedRoleCount": 9,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.6667,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "network-isekai",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 8,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 1,
+          "capabilityGatedRoleCount": 8,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.625,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "nexus-x402",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 8,
+          "templateFilledRoleCount": 3,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 1,
+          "capabilityGatedRoleCount": 8,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.625,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "oppai-fans",
+          "decompositionKind": "role-decomposed-startup",
+          "declaredRoleCount": 9,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 5,
+          "absentDeclaredCount": 2,
+          "capabilityGatedRoleCount": 9,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0.5556,
+          "divergenceRiskBand": "moderate"
+        },
+        {
+          "businessId": "shigoto",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "sumai",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "tabi",
+          "decompositionKind": "role-decomposed-vertical",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 4,
+          "authoredRoleCount": 0,
+          "absentDeclaredCount": 5,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 0,
+          "divergenceRiskBand": "template-pure"
+        },
+        {
+          "businessId": "yukkuri",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "declaredRoleCount": 4,
+          "templateFilledRoleCount": 0,
+          "authoredRoleCount": 4,
+          "absentDeclaredCount": 2,
+          "capabilityGatedRoleCount": 4,
+          "zeroGateRoleCount": 0,
+          "autonomousPublishCount": 0,
+          "autonomousPublishRoles": [],
+          "overrideRatio": 1,
+          "divergenceRiskBand": "high"
+        }
+      ]
+    },
+    "audit2Ostrom8": {
+      "statusCounts": {
+        "evidenced-in-repo": 2,
+        "partial-contract-only": 3,
+        "missing-gap": 3
+      },
+      "principles": [
+        {
+          "principleNumber": 1,
+          "principleId": "clearly-defined-boundaries",
+          "labelJa": "明確な境界",
+          "status": "evidenced-in-repo",
+          "observableEvidence": [
+            "businesses.edn enumerates 27 businesses, 162 declared roles, and 85 explicit :business/roles-absent rationales.",
+            "fleet.edn enforces :awai.fleet/authority {:cross-business :blocked}.",
+            "network-effect-policy-ref bound on 39/39 growth/support/steward roles."
+          ],
+          "exactGaps": [
+            "5 authored roles have 0 explicit non-autonomous EDN capability gates (cloud-itonami/disk-maintainer, cloud-itonami/domain-steward, cloud-itonami/git-maintainer, club-shinshi/cast-member, club-shinshi/producer).",
+            "Upstream schema validator (kotoba-lang/yakuwari yakuwari.spec/validate) is referenced externally and not vendored locally."
+          ]
+        },
+        {
+          "principleNumber": 2,
+          "principleId": "congruence-local-conditions",
+          "labelJa": "地域条件・費用便益の適合",
+          "status": "partial-contract-only",
+          "observableEvidence": [
+            "Six local decomposition kinds configured (actor-decomposed-tamaki, analysis-only-corpus, role-decomposed-program, role-decomposed-startup, role-decomposed-vertical, work-decomposed-creative-ka) with 79 authored role overrides.",
+            "businesses.edn :awai.businesses/wakuwaku-kizuna-contract records settle-window-days=14 and coordination-overhead-per-active=0.18."
+          ],
+          "exactGaps": [
+            "settle-window-days (14) is a uniform contract default (contract-default-from-AWAI-5196-and-ADR-2606272100), not empirically calibrated per business.",
+            "coordination-overhead-per-active (0.18) is a uniform contract default (contract-default-from-AWAI-5196-and-ADR-2606272100), not empirically calibrated per business.",
+            "workforce.edn scales all role cadences by a single fleet-wide factor k=5.7 rather than per-business local demand measurements."
+          ]
+        },
+        {
+          "principleNumber": 3,
+          "principleId": "collective-choice",
+          "labelJa": "集合的選択への参加",
+          "status": "missing-gap",
+          "observableEvidence": [
+            "businesses.edn :roles-absent requires written rationales so human reviewers can contest omissions.",
+            "All OSDK evaluations preserve proposalOnly=true and grantsAuthority=false."
+          ],
+          "exactGaps": [
+            "No EDN schema or OSDK action defines collective-choice rule amendment, quorum, deliberation, or ratification by affected roles/members.",
+            "journal/proposals.edn currently contains 0 proposal records (comment header only)."
+          ]
+        },
+        {
+          "principleNumber": 4,
+          "principleId": "monitoring",
+          "labelJa": "監視・監査記録",
+          "status": "partial-contract-only",
+          "observableEvidence": [
+            "fleet.edn declares :awai.fleet/journal (journal/current.edn, journal/proposals.edn, rollover-at-bytes=4194304).",
+            "src/awai/loop.cljk defines observe for append-only tick accounting (incl. quiet ticks).",
+            "src/awai/registry.cljk defines ceiling-narrowings to expose runtime authority narrowing.",
+            "test/awai/etzhayyim_parity_test.cljk checks mirrored ActorSpec objective parity."
+          ],
+          "exactGaps": [
+            "journal/current.edn is empty (0 bytes, 0 entries) — zero committed live monitoring observations.",
+            "journal/runs.edn is absent (no live dispatch run records observed in repo).",
+            "journal/README.md explicitly states DataLad/B2 rollover is not implemented yet."
+          ]
+        },
+        {
+          "principleNumber": 5,
+          "principleId": "graduated-sanctions",
+          "labelJa": "段階的制裁",
+          "status": "missing-gap",
+          "observableEvidence": [
+            "fleet.edn enforces binary fail-closed capability decisions (:autonomous / :voice-required / :approval-required / :blocked) via strictest-of."
+          ],
+          "exactGaps": [
+            "No graduated sanction ladder (warning -> throttle -> cooldown -> temporary suspension -> revocation -> reinstatement) exists in fleet.edn, businesses.edn, workforce.edn, or osdk/.",
+            "fleet.edn :queued-grace-ms (900000 ms) only reports stale queued runs and never applies graduated throttling or reaping."
+          ]
+        },
+        {
+          "principleNumber": 6,
+          "principleId": "conflict-resolution",
+          "labelJa": "紛争解決メカニズム",
+          "status": "missing-gap",
+          "observableEvidence": [
+            "src/awai/registry.cljk ceiling-narrowings reports role-vs-fleet disagreement without resolving underlying policy disputes."
+          ],
+          "exactGaps": [
+            "No dispute-resolution, mediation, or appeal venue exists in-repo for cross-role conflicts (e.g. sales vs financial-chief, ad-placement vs ad-audience, marketer vs trust-safety) or contested :blocked holds."
+          ]
+        },
+        {
+          "principleNumber": 7,
+          "principleId": "rights-to-organize",
+          "labelJa": "自治組織権の承認",
+          "status": "partial-contract-only",
+          "observableEvidence": [
+            "businesses.edn isolates etzhayyim under :business/organization \"etzhayyim\" (separate tenant from personal estate).",
+            "Creative -ka businesses decompose per work/channel steward with bespoke authored yakuwari/*.edn files.",
+            "Policy layer preserves non-lock-in / free withdrawal via ADR-2608090200 (ADR-2608090200) reference."
+          ],
+          "exactGaps": [
+            "fleet.edn centralizes legal authority under one principal (AWAI Network, L.L.C.) with no in-repo local charter recognition rule for member-organized subgroups.",
+            "No executable exit-with-data federation protocol exists in app-yakuwari EDN definitions."
+          ]
+        },
+        {
+          "principleNumber": 8,
+          "principleId": "nested-enterprises",
+          "labelJa": "入れ子型統治",
+          "status": "evidenced-in-repo",
+          "observableEvidence": [
+            "L1 workspace/library layer: resources/repository-rules.edn delegates domain truth to kotoba-lang/yakuwari.",
+            "Cross-ontology layer: osdk/constants.mts CROSS_ONTOLOGY_LINKS binds Business to gov.RepositoryAnchor and oac.SekaiShushuDomain.",
+            "L2 fleet layer (fleet.edn :global-wip=6 & :capability-ceiling) nests above L3 businesses (businesses.edn, 27 units) and L4 roles (yakuwari/*.edn + workforce.edn, 162 roles)."
+          ],
+          "exactGaps": [
+            "Cross-repo links to app-moyoshi (ADR-2606272100) are contract-bound-local-only (liveCrossRepoRpc=false) without automated multi-layer reconciliation receipts."
+          ]
+        }
+      ]
+    },
+    "audit3ShadingSludge": {
+      "theoryRefs": [
+        "Hart & Moore (2008) — Incomplete contracts as reference points / shading",
+        "Sunstein (2019) / Thaler (2018) — Sludge / approval-friction audit",
+        "JUN-1848 — Re-examining over-confirmation & ossified constraints (proposalOnly)"
+      ],
+      "epistemicWarning": "Gate ratios quantify declared EDN policy shape only — NOT empirical approval latency, queue wait, or shading incidence. Flagged candidates require scoped review and NEVER waive safety, consent, or authority gates.",
+      "contractDefaultChecks": [
+        {
+          "parameter": "coordinationOverheadPerActive",
+          "value": 0.18,
+          "provenance": "contract-default-from-AWAI-5196-and-ADR-2606272100",
+          "measurementStatus": "contract-default-unmeasured",
+          "empiricalPrimaryMeasurement": false,
+          "perBusinessMeasuredCount": 0
+        },
+        {
+          "parameter": "settleWindowDays",
+          "value": 14,
+          "provenance": "contract-default-from-AWAI-5196-and-ADR-2606272100",
+          "measurementStatus": "contract-default-unmeasured",
+          "empiricalPrimaryMeasurement": false,
+          "perBusinessMeasuredCount": 0
+        }
+      ],
+      "summary": {
+        "approvalBottleneckBusinesses": [
+          "biyo",
+          "chuko-sha",
+          "cloud-itonami",
+          "club-shinshi",
+          "inshoku",
+          "kekkon",
+          "manabi",
+          "net-babiniku",
+          "network-isekai",
+          "oppai-fans",
+          "shigoto",
+          "sumai",
+          "tabi",
+          "yukkuri"
+        ],
+        "zeroGateBusinesses": [
+          "cloud-itonami",
+          "club-shinshi"
+        ],
+        "zeroGateRoles": [
+          "cloud-itonami/disk-maintainer",
+          "cloud-itonami/domain-steward",
+          "cloud-itonami/git-maintainer",
+          "club-shinshi/cast-member",
+          "club-shinshi/producer"
+        ],
+        "blockedHeavyBusinesses": [
+          "dougaka",
+          "hyakka"
+        ],
+        "highOverrideBusinesses": [
+          "animeka",
+          "club-shinshi",
+          "dougaka",
+          "etzhayyim",
+          "gameka",
+          "hyakka",
+          "mangaka",
+          "yukkuri"
+        ],
+        "fleetTotals": {
+          "autonomous": 641,
+          "voiceRequired": 36,
+          "approvalRequired": 249,
+          "blocked": 85,
+          "gatedTotal": 370,
+          "totalCapabilities": 1011,
+          "approvalRequiredRatio": 0.673,
+          "blockedRatio": 0.2297,
+          "voiceRequiredRatio": 0.0973
+        }
+      },
+      "businesses": [
+        {
+          "businessId": "animeka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "autonomousCount": 32,
+          "voiceRequiredCount": 8,
+          "approvalRequiredCount": 16,
+          "blockedCount": 0,
+          "gatedTotal": 24,
+          "totalCapabilities": 56,
+          "approvalRequiredRatio": 0.6667,
+          "blockedRatio": 0,
+          "voiceRequiredRatio": 0.3333,
+          "gatedShareOfTotalCaps": 0.4286,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "app-aozora",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 33,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 11,
+          "blockedCount": 5,
+          "gatedTotal": 17,
+          "totalCapabilities": 50,
+          "approvalRequiredRatio": 0.6471,
+          "blockedRatio": 0.2941,
+          "voiceRequiredRatio": 0.0588,
+          "gatedShareOfTotalCaps": 0.34,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.625,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "biyo",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "chuko-sha",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "cloud-itonami",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 45,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 14,
+          "blockedCount": 4,
+          "gatedTotal": 19,
+          "totalCapabilities": 64,
+          "approvalRequiredRatio": 0.7368,
+          "blockedRatio": 0.2105,
+          "voiceRequiredRatio": 0.0526,
+          "gatedShareOfTotalCaps": 0.2969,
+          "zeroGateRoleCount": 3,
+          "overrideRatio": 0.4167,
+          "flags": [
+            "sludge-approval-bottleneck-candidate",
+            "unbounded-autonomy-shading-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "cloud-itonami-numbering",
+          "decompositionKind": "role-decomposed-program",
+          "autonomousCount": 31,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 12,
+          "blockedCount": 6,
+          "gatedTotal": 18,
+          "totalCapabilities": 49,
+          "approvalRequiredRatio": 0.6667,
+          "blockedRatio": 0.3333,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3673,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.125,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "cloud-murakumo",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 45,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 22,
+          "blockedCount": 12,
+          "gatedTotal": 35,
+          "totalCapabilities": 80,
+          "approvalRequiredRatio": 0.6286,
+          "blockedRatio": 0.3429,
+          "voiceRequiredRatio": 0.0286,
+          "gatedShareOfTotalCaps": 0.4375,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.25,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "club-shinshi",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 45,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 16,
+          "blockedCount": 4,
+          "gatedTotal": 21,
+          "totalCapabilities": 66,
+          "approvalRequiredRatio": 0.7619,
+          "blockedRatio": 0.1905,
+          "voiceRequiredRatio": 0.0476,
+          "gatedShareOfTotalCaps": 0.3182,
+          "zeroGateRoleCount": 2,
+          "overrideRatio": 0.75,
+          "flags": [
+            "sludge-approval-bottleneck-candidate",
+            "unbounded-autonomy-shading-risk",
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "dougaka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "autonomousCount": 14,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 4,
+          "blockedCount": 4,
+          "gatedTotal": 9,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.4444,
+          "blockedRatio": 0.4444,
+          "voiceRequiredRatio": 0.1111,
+          "gatedShareOfTotalCaps": 0.3913,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "blocked-heavy-boundary",
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": "Production legs gated behind DougakaGovernor verdicts — blocked caps keep unverified publish disabled."
+        },
+        {
+          "businessId": "etzhayyim",
+          "decompositionKind": "actor-decomposed-tamaki",
+          "autonomousCount": 22,
+          "voiceRequiredCount": 10,
+          "approvalRequiredCount": 2,
+          "blockedCount": 6,
+          "gatedTotal": 18,
+          "totalCapabilities": 40,
+          "approvalRequiredRatio": 0.1111,
+          "blockedRatio": 0.3333,
+          "voiceRequiredRatio": 0.5556,
+          "gatedShareOfTotalCaps": 0.45,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "gameka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "autonomousCount": 10,
+          "voiceRequiredCount": 2,
+          "approvalRequiredCount": 4,
+          "blockedCount": 0,
+          "gatedTotal": 6,
+          "totalCapabilities": 16,
+          "approvalRequiredRatio": 0.6667,
+          "blockedRatio": 0,
+          "voiceRequiredRatio": 0.3333,
+          "gatedShareOfTotalCaps": 0.375,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "hyakka",
+          "decompositionKind": "analysis-only-corpus",
+          "autonomousCount": 3,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 1,
+          "blockedCount": 4,
+          "gatedTotal": 5,
+          "totalCapabilities": 8,
+          "approvalRequiredRatio": 0.2,
+          "blockedRatio": 0.8,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.625,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "blocked-heavy-boundary",
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": "Analysis-only corpus lane without fetch/shell/push tools — high blockedRatio reflects intentional capability confinement."
+        },
+        {
+          "businessId": "inshoku",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "kbb-migration",
+          "decompositionKind": "role-decomposed-program",
+          "autonomousCount": 13,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 4,
+          "blockedCount": 1,
+          "gatedTotal": 5,
+          "totalCapabilities": 18,
+          "approvalRequiredRatio": 0.8,
+          "blockedRatio": 0.2,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.2778,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "kekkon",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "kotobascript",
+          "decompositionKind": "role-decomposed-program",
+          "autonomousCount": 13,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 4,
+          "blockedCount": 1,
+          "gatedTotal": 5,
+          "totalCapabilities": 18,
+          "approvalRequiredRatio": 0.8,
+          "blockedRatio": 0.2,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.2778,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "manabi",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "mangaka",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "autonomousCount": 20,
+          "voiceRequiredCount": 5,
+          "approvalRequiredCount": 10,
+          "blockedCount": 0,
+          "gatedTotal": 15,
+          "totalCapabilities": 35,
+          "approvalRequiredRatio": 0.6667,
+          "blockedRatio": 0,
+          "voiceRequiredRatio": 0.3333,
+          "gatedShareOfTotalCaps": 0.4286,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "net-babiniku",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 34,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 15,
+          "blockedCount": 4,
+          "gatedTotal": 19,
+          "totalCapabilities": 53,
+          "approvalRequiredRatio": 0.7895,
+          "blockedRatio": 0.2105,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3585,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.6667,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "net-kotobase",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 37,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 16,
+          "blockedCount": 8,
+          "gatedTotal": 25,
+          "totalCapabilities": 62,
+          "approvalRequiredRatio": 0.64,
+          "blockedRatio": 0.32,
+          "voiceRequiredRatio": 0.04,
+          "gatedShareOfTotalCaps": 0.4032,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.6667,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "network-isekai",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 31,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 12,
+          "blockedCount": 3,
+          "gatedTotal": 16,
+          "totalCapabilities": 47,
+          "approvalRequiredRatio": 0.75,
+          "blockedRatio": 0.1875,
+          "voiceRequiredRatio": 0.0625,
+          "gatedShareOfTotalCaps": 0.3404,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.625,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "nexus-x402",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 34,
+          "voiceRequiredCount": 1,
+          "approvalRequiredCount": 16,
+          "blockedCount": 10,
+          "gatedTotal": 27,
+          "totalCapabilities": 61,
+          "approvalRequiredRatio": 0.5926,
+          "blockedRatio": 0.3704,
+          "voiceRequiredRatio": 0.037,
+          "gatedShareOfTotalCaps": 0.4426,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.625,
+          "flags": [],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "oppai-fans",
+          "decompositionKind": "role-decomposed-startup",
+          "autonomousCount": 35,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 13,
+          "blockedCount": 5,
+          "gatedTotal": 18,
+          "totalCapabilities": 53,
+          "approvalRequiredRatio": 0.7222,
+          "blockedRatio": 0.2778,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3396,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0.5556,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": "R18 generation boundary — high approvalRequiredRatio reflects deliberate minor/consent safety gates, not removable sludge."
+        },
+        {
+          "businessId": "shigoto",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "sumai",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "tabi",
+          "decompositionKind": "role-decomposed-vertical",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 0,
+          "approvalRequiredCount": 6,
+          "blockedCount": 1,
+          "gatedTotal": 7,
+          "totalCapabilities": 23,
+          "approvalRequiredRatio": 0.8571,
+          "blockedRatio": 0.1429,
+          "voiceRequiredRatio": 0,
+          "gatedShareOfTotalCaps": 0.3043,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 0,
+          "flags": [
+            "sludge-approval-bottleneck-candidate"
+          ],
+          "intentionalSafetyNote": null
+        },
+        {
+          "businessId": "yukkuri",
+          "decompositionKind": "work-decomposed-creative-ka",
+          "autonomousCount": 16,
+          "voiceRequiredCount": 3,
+          "approvalRequiredCount": 9,
+          "blockedCount": 0,
+          "gatedTotal": 12,
+          "totalCapabilities": 28,
+          "approvalRequiredRatio": 0.75,
+          "blockedRatio": 0,
+          "voiceRequiredRatio": 0.25,
+          "gatedShareOfTotalCaps": 0.4286,
+          "zeroGateRoleCount": 0,
+          "overrideRatio": 1,
+          "flags": [
+            "sludge-approval-bottleneck-candidate",
+            "form-use-divergence-risk"
+          ],
+          "intentionalSafetyNote": "channel-truecrime tightens :content.publish to :approval-required because subjects are identifiable real people."
+        }
+      ]
+    },
+    "audit4CrowdingOutControls": [
+      {
+        "caseId": "pos-normative-gratitude-free-exit",
+        "polarity": "positive-control",
+        "input": {
+          "contextId": "kizuna-steward/gratitude-loop",
+          "mechanismName": "Normative gratitude and non-priced feedback with free exit",
+          "normativeExpectationPresent": true,
+          "introducesPricedFineForNormViolation": false,
+          "introducesReferralBounty": false,
+          "introducesPerEndorsementPay": false,
+          "introducesPunitiveLeaderboard": false,
+          "introducesAttendanceMint": false,
+          "couplesWellbeingToRewardOrPenalty": false,
+          "lockInOrExitPenalty": false,
+          "monetizationReplacesSocialNorm": false,
+          "preservesIntrinsicFeedback": true,
+          "freeExitPreserved": true
+        },
+        "result": {
+          "ok": true,
+          "decision": "admitted-non-crowding",
+          "riskLevel": "low",
+          "riskScore": 0,
+          "contextId": "kizuna-steward/gratitude-loop",
+          "mechanismName": "Normative gratitude and non-priced feedback with free exit",
+          "violations": [],
+          "warnings": [],
+          "proposalOnly": true,
+          "grantsAuthority": false,
+          "dataEqualsAuthority": false,
+          "evaluationDigest": "d7c129a98ae93bcd160ba2fa952863fa53c10feb37935f7b1b75b54467cc7fed"
+        }
+      },
+      {
+        "caseId": "neg-late-fine-replacing-norm",
+        "polarity": "negative-control",
+        "input": {
+          "contextId": "kizuna-steward/late-response-fine",
+          "mechanismName": "Monetary fine replacing normative response commitment (Gneezy & Rustichini 2000)",
+          "normativeExpectationPresent": true,
+          "introducesPricedFineForNormViolation": true,
+          "monetizationReplacesSocialNorm": true,
+          "freeExitPreserved": true
+        },
+        "result": {
+          "ok": false,
+          "decision": "flagged-crowding-out-risk",
+          "riskLevel": "critical",
+          "riskScore": 60,
+          "contextId": "kizuna-steward/late-response-fine",
+          "mechanismName": "Monetary fine replacing normative response commitment (Gneezy & Rustichini 2000)",
+          "violations": [
+            {
+              "code": "PRICED_FINE_REPLACING_NORM",
+              "field": "introducesPricedFineForNormViolation",
+              "source": "Gneezy & Rustichini (2000) / Bowles (2016)",
+              "severity": "critical",
+              "message": "Priced fine for norm violation converts moral/kizuna obligation into a purchasable price (crowding-out risk)."
+            },
+            {
+              "code": "SOCIAL_NORM_REPLACED_BY_PRICE",
+              "field": "monetizationReplacesSocialNorm",
+              "source": "Gneezy & Rustichini (2000) / Bowles (2016)",
+              "severity": "high",
+              "message": "Replacing a social norm with explicit pricing risks persistent crowding out even after price removal."
+            }
+          ],
+          "warnings": [],
+          "proposalOnly": true,
+          "grantsAuthority": false,
+          "dataEqualsAuthority": false,
+          "evaluationDigest": "b63e6f9fb9ee64ee564f9622c4e45da7d1c25644a17a7dd28dba5df1bcef5d34"
+        }
+      },
+      {
+        "caseId": "neg-referral-bounty",
+        "polarity": "negative-control",
+        "input": {
+          "contextId": "growth/referral-bounty",
+          "mechanismName": "Cash bounty per invited friend (ADR-0022 violation)",
+          "normativeExpectationPresent": true,
+          "introducesReferralBounty": true,
+          "freeExitPreserved": true
+        },
+        "result": {
+          "ok": false,
+          "decision": "flagged-crowding-out-risk",
+          "riskLevel": "critical",
+          "riskScore": 35,
+          "contextId": "growth/referral-bounty",
+          "mechanismName": "Cash bounty per invited friend (ADR-0022 violation)",
+          "violations": [
+            {
+              "code": "REFERRAL_BOUNTY_CROWDING_OUT",
+              "field": "introducesReferralBounty",
+              "source": "ADR-0022 / Bowles (2016)",
+              "severity": "critical",
+              "message": "Referral bounty monetizes social trust and is forbidden (ADR-0022)."
+            }
+          ],
+          "warnings": [],
+          "proposalOnly": true,
+          "grantsAuthority": false,
+          "dataEqualsAuthority": false,
+          "evaluationDigest": "2c6ad16c493aa733b7e06716b16a8fc6616ebcc1191bb8c54892cd1c190133f8"
+        }
+      },
+      {
+        "caseId": "neg-paid-endorsement",
+        "polarity": "negative-control",
+        "input": {
+          "contextId": "growth/paid-endorsement",
+          "mechanismName": "Per-endorsement payment script (ADR-0022 / Banerjee 2013)",
+          "normativeExpectationPresent": true,
+          "introducesPerEndorsementPay": true,
+          "freeExitPreserved": true
+        },
+        "result": {
+          "ok": false,
+          "decision": "flagged-crowding-out-risk",
+          "riskLevel": "critical",
+          "riskScore": 30,
+          "contextId": "growth/paid-endorsement",
+          "mechanismName": "Per-endorsement payment script (ADR-0022 / Banerjee 2013)",
+          "violations": [
+            {
+              "code": "PAID_ENDORSEMENT_CROWDING_OUT",
+              "field": "introducesPerEndorsementPay",
+              "source": "ADR-0022 / Banerjee (2013)",
+              "severity": "critical",
+              "message": "Per-endorsement pay undermines genuine kizuna recommendation integrity (ADR-0022)."
+            }
+          ],
+          "warnings": [],
+          "proposalOnly": true,
+          "grantsAuthority": false,
+          "dataEqualsAuthority": false,
+          "evaluationDigest": "f5b40bd1e6aad394229229fae62d64a3ebbef0df6439f41d7f5b20ca64b8f8a5"
+        }
+      },
+      {
+        "caseId": "neg-punitive-leaderboard-g8",
+        "polarity": "negative-control",
+        "input": {
+          "contextId": "steward/leaderboard-penalty",
+          "mechanismName": "Punitive public contribution leaderboard (G8 / ADR-2611071400)",
+          "normativeExpectationPresent": true,
+          "introducesPunitiveLeaderboard": true,
+          "couplesWellbeingToRewardOrPenalty": true,
+          "freeExitPreserved": true
+        },
+        "result": {
+          "ok": false,
+          "decision": "flagged-crowding-out-risk",
+          "riskLevel": "critical",
+          "riskScore": 70,
+          "contextId": "steward/leaderboard-penalty",
+          "mechanismName": "Punitive public contribution leaderboard (G8 / ADR-2611071400)",
+          "violations": [
+            {
+              "code": "PUNITIVE_LEADERBOARD_G8",
+              "field": "introducesPunitiveLeaderboard",
+              "source": "ADR-2611071400 (G8)",
+              "severity": "critical",
+              "message": "Punitive/comparative leaderboard crowds out cooperative spontaneity and violates G8 non-comparative boundary (ADR-2611071400)."
+            },
+            {
+              "code": "WELLBEING_REWARD_COUPLING_G8",
+              "field": "couplesWellbeingToRewardOrPenalty",
+              "source": "ADR-2611071400 (G8)",
+              "severity": "critical",
+              "message": "Coupling wellbeing/wellbecoming to reward or penalty violates ADR-2611071400 (G8)."
+            }
+          ],
+          "warnings": [],
+          "proposalOnly": true,
+          "grantsAuthority": false,
+          "dataEqualsAuthority": false,
+          "evaluationDigest": "6ea2b8758ef9330e523f52d02c86651c4803614132482bcfae44ca49bf12b249"
+        }
+      }
+    ],
+    "audit5Jun1848Proposals": [
+      {
+        "proposalId": "jun1848-01-club-shinshi-ceiling-form-use-gap",
+        "jun1848Category": "protection-gap",
+        "targetRef": "fleet.edn + yakuwari/club-shinshi.edn",
+        "purposeToProtect": "Ensure corporate outward publishing stays :voice-required while narrow self-labelled fiction/factory pipelines (ADR-2608291800) have truthful, unambiguous EDN representation.",
+        "observedFacts": [
+          "fleet.edn sets :content.publish :voice-required globally via strictest-of ceiling.",
+          "club-shinshi/cast-member and club-shinshi/producer declare :content.publish :autonomous in yakuwari/club-shinshi.edn.",
+          "awai.registry/ceilinged-policy narrows runtime decisions to :voice-required while the role EDN text continues to display :autonomous."
+        ],
+        "hypotheses": [
+          "Separating narrow self-labelled fiction/factory publish into a dedicated capability keyword may reduce reviewer confusion between Form and Use.",
+          "Without alignment, future contributors may assume :autonomous in role files overrides fleet.edn or vice versa."
+        ],
+        "proposedChange": "Propose splitting the scoped ADR-2608291800 capability name (leaving outward corporate :content.publish strictly :voice-required) and recording explicit ceiling-narrowing receipts.",
+        "expectedEffect": "Eliminates silent Form-vs-Use mismatch between yakuwari/club-shinshi.edn and fleet.edn without widening outward publishing authority.",
+        "risks": [
+          "Renaming a capability key could require coordinated updates in upstream kotoba-lang/yakuwari validators and club-shinshi scripts.",
+          "Over-broadening any new capability name would bypass fleet ceiling protections."
+        ],
+        "verificationMethod": "Verify with awai.registry/ceiling-narrowings returning 0 unexpected entries and run negative test ensuring outward marketer :content.publish remains :voice-required.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": true,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-02-zero-gate-authored-roles",
+        "jun1848Category": "protection-gap",
+        "targetRef": "yakuwari/cloud-itonami.edn + yakuwari/club-shinshi.edn",
+        "purposeToProtect": "Prevent unbounded autonomy shading/drift where critical safety boundaries live only in :note prose instead of machine-verifiable EDN capability decisions.",
+        "observedFacts": [
+          "5 authored roles carry 0 explicit :voice-required / :approval-required / :blocked entries: cloud-itonami/disk-maintainer, cloud-itonami/domain-steward, cloud-itonami/git-maintainer, club-shinshi/cast-member, club-shinshi/producer.",
+          "cloud-itonami/domain-steward marks :domain.approved-proposal.commit as :autonomous while relying on external authority.api Passkey enforcement documented in :note prose."
+        ],
+        "hypotheses": [
+          "Making external host-enforced gates visible in structured EDN metadata may prevent accidental drift during future refactors or runner migrations."
+        ],
+        "proposedChange": "Propose annotating zero-gate authored roles with explicit structured gate declarations (keeping fixed allowlist cleanup bounded and Passkey-bound commit fail-closed).",
+        "expectedEffect": "Raises explicit capability boundary coverage from 157/162 toward 162/162 without forcing unnecessary human clicks on bounded read/prune operations.",
+        "risks": [
+          "Adding blanket :approval-required to safe idempotent hygiene roles (disk/git-maintainer) could create approval sludge."
+        ],
+        "verificationMethod": "Re-run runImplicitContractAudit and confirm zeroGateRoles count drops only where host/Passkey constraints are formally verified, with negative tests for unapproved commits.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": true,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-03-approval-friction-delegation-review",
+        "jun1848Category": "over-confirmation-review",
+        "targetRef": "workforce.edn + businesses.edn (approval-heavy businesses)",
+        "purposeToProtect": "Preserve irreversible/safety/consent/funds gates (e.g. oppai-fans R18 minor protection, yukkuri/channel-truecrime real-person defamation, funds.move :blocked) while reducing avoidable confirmation friction inside already-authorized envelopes.",
+        "observedFacts": [
+          "14 businesses cross approvalRequiredRatio >= 0.7 with >= 6 approval-required capabilities: biyo, chuko-sha, cloud-itonami, club-shinshi, inshoku, kekkon, manabi, net-babiniku, network-isekai, oppai-fans, shigoto, sumai, tabi, yukkuri.",
+          "Fleet totals: approval-required=249, voice-required=36, blocked=85 (approvalRequiredRatio=0.673).",
+          "Eight JSIC verticals (biyo, chuko-sha, inshoku, kekkon, manabi, shigoto, sumai, tabi) share template-pure approvalRequiredRatio=0.8571 (6/7 gated caps) despite businesses.edn noting no live host yet."
+        ],
+        "hypotheses": [
+          "Some reversible, non-external operations inside pre-approved business envelopes may suffer confirmation fatigue once live hosts launch.",
+          "Live approval wait-time measurements do not exist in journal/current.edn, so current ratios cannot yet distinguish true sludge from appropriate caution."
+        ],
+        "proposedChange": "After live journal telemetry is collected, review scoped delegation candidates among [biyo, chuko-sha, cloud-itonami, club-shinshi, inshoku, kekkon, manabi, net-babiniku, network-isekai, shigoto, sumai, tabi] while keeping per-operation authority checks, stop/withdrawal, and audit receipts intact (explicitly excluding oppai-fans R18 and yukkuri/channel-truecrime).",
+        "expectedEffect": "Targets reviewer attention toward genuinely irreversible decisions rather than routine template-inherited checks.",
+        "risks": [
+          "Prematurely relaxing :approval-required without empirical wait/incident logs could degrade fail-closed safety."
+        ],
+        "verificationMethod": "Measure actual approval queue latency and reversal rate in journal/current.edn before any policy edit; require regression tests confirming irreversible and R18/real-person gates remain unchanged.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": true,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-04-empty-journal-monitoring-gap",
+        "jun1848Category": "epistemic-gap",
+        "targetRef": "journal/current.edn + journal/proposals.edn + journal/README.md",
+        "purposeToProtect": "Maintain auditable, append-only runtime evidence (including quiet ticks) so contract decisions rest on observed behavior rather than static assumptions.",
+        "observedFacts": [
+          "journal/current.edn is 0 bytes (0 non-comment EDN entries).",
+          "journal/proposals.edn is 58 bytes (0 non-comment EDN entries).",
+          "journal/runs.edn exists=false; journal/README.md documents DataLad rollover as not implemented yet."
+        ],
+        "hypotheses": [
+          "Live loop execution may be writing elsewhere or paused, leaving this repository unable to verify whether silence means idle health or stopped monitoring."
+        ],
+        "proposedChange": "Wire sanitized, PII-free append-only observation summaries (incl. quiet ticks and ceiling-narrowings counts) to journal/current.edn or document the canonical external telemetry sink with digest-verified snapshots.",
+        "expectedEffect": "Enables empirical measurement of monitoring coverage (Ostrom #4), real approval latency, and coordination overhead.",
+        "risks": [
+          "Unbounded journal growth without rollover implementation could bloat git history.",
+          "Committing unredacted logs could leak secrets or PII (violating ADR-0093 / G2)."
+        ],
+        "verificationMethod": "Confirm schema-validated PII-free entries appear in read-only audit tests and enforce :journal/rollover-at-bytes (4194304) guard.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": false,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-05-ostrom-missing-institutional-rules",
+        "jun1848Category": "institutional-gap",
+        "targetRef": "fleet.edn + osdk/ (additive institutional contracts)",
+        "purposeToProtect": "Long-term institutional resilience without sacrificing fail-closed safety or central legal boundaries.",
+        "observedFacts": [
+          "Ostrom 8 audit found 3 missing-gap principles: collective-choice, graduated-sanctions, conflict-resolution.",
+          "fleet.edn encodes binary deny/allow gates and :queued-grace-ms=900000 (report-only) without graduated sanction ladders, collective-choice amendment rules, or dispute/appeal venues."
+        ],
+        "hypotheses": [
+          "Adding lightweight graduated cooldown/reinstatement states, role-conflict appeal receipts, and structured amendment proposals may reduce both silent workarounds and brittle binary holds."
+        ],
+        "proposedChange": "Design additive, proposalOnly OSDK schemas for (1) graduated throttle/cooldown/reinstatement, (2) cross-role conflict/appeal receipts, and (3) documented rule-amendment review records.",
+        "expectedEffect": "Moves Ostrom #3, #5, and #6 from missing-gap toward explicit, testable institutional contracts.",
+        "risks": [
+          "Over-engineering governance procedures could add sludge if applied to low-risk internal edits."
+        ],
+        "verificationMethod": "Verify new schemas with deterministic unit tests covering fail-closed fallback, appeal visibility, and zero silent authority escalation.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": true,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-06-profiles-runners-cadence-divergence",
+        "jun1848Category": "ossified-constraint",
+        "targetRef": "profiles.edn + workforce.edn",
+        "purposeToProtect": "Keep operational configuration honest so contributors do not edit inert fields expecting behavioral changes.",
+        "observedFacts": [
+          "profiles.edn states :yakuwari/runners is never read by the fleet; only 9 explicit by-key entries deviate from :default (murakumo-main).",
+          "workforce.edn notes that real execution intervals come from resident-job.next-run-at under max-active 2 rather than declared :bot/cadence-minutes."
+        ],
+        "hypotheses": [
+          "Inert declared fields encourage false mental models and duplicate maintenance effort across 27 businesses."
+        ],
+        "proposedChange": "Mark unconsumed :yakuwari/runners fields explicitly advisory in docs/OSDK audit views, or route them through one canonical profile projection after provider admission checks.",
+        "expectedEffect": "Reduces silent Form-vs-Use divergence between declared scheduling/runner metadata and actual execution behavior.",
+        "risks": [
+          "Activating :claude-subscription without admission policy approval would cause provider denials."
+        ],
+        "verificationMethod": "Audit check asserting every active profile references only admitted providers and declared cadence is annotated as target/ceiling vs observed interval.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": true,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      },
+      {
+        "proposalId": "jun1848-07-unmeasured-contract-defaults",
+        "jun1848Category": "epistemic-gap",
+        "targetRef": "businesses.edn (:awai.businesses/wakuwaku-kizuna-contract)",
+        "purposeToProtect": "Prevent treating placeholder policy-shape defaults as empirically verified facts across heterogeneous businesses.",
+        "observedFacts": [
+          "coordinationOverheadPerActive=0.18 is flagged contract-default-unmeasured (provenance=contract-default-from-AWAI-5196-and-ADR-2606272100, empiricalPrimaryMeasurement=false, perBusinessMeasuredCount=0/27).",
+          "settleWindowDays=14 is flagged contract-default-unmeasured (provenance=contract-default-from-AWAI-5196-and-ADR-2606272100, empiricalPrimaryMeasurement=false, perBusinessMeasuredCount=0/27)."
+        ],
+        "hypotheses": [
+          "Optimal settleWindowDays and coordinationOverheadPerActive likely differ across creative -ka stewards, high-touch club memberships, and API/infra startups."
+        ],
+        "proposedChange": "Keep current values explicitly labelled contract-default-unmeasured until per-business telemetry receipts are collected and independently reviewed.",
+        "expectedEffect": "Prevents premature optimization on fabricated precision while providing a clean path to empirical calibration.",
+        "risks": [
+          "Tuning defaults without baseline telemetry could destabilize tie validation or capacity budgets."
+        ],
+        "verificationMethod": "Verify businesses.edn retains :empirical-primary-measurement false until signed per-business observation receipts exist.",
+        "grantsPermissionToModify": false,
+        "preservesAuthorityCheck": true,
+        "preservesStopAndAudit": true,
+        "requiresOwner": false,
+        "proposalOnly": true,
+        "grantsAuthority": false,
+        "dataEqualsAuthority": false
+      }
+    ],
+    "auditDigest": "c752eb71c856603129e1baedeec72570ec8c19bcd002dfe9b2e5dc6ce08a17ac"
+  }
+}

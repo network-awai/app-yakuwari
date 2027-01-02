@@ -8,6 +8,11 @@
 ;; proposes work on the repo; the governor decides what the character says.
 ;; Those are different layers and conflating them would remove the only thing
 ;; standing between an LLM and a published utterance.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged, incl. marketer :content.publish :approval-required).
 
 [{:yakuwari/id :net-babiniku/director
   :yakuwari/business :net-babiniku
@@ -72,6 +77,7 @@
  {:yakuwari/id :net-babiniku/marketer
   :yakuwari/business :net-babiniku
   :yakuwari/project "network-awai/net-babiniku"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make it findable, and never imply the character is a person. That
    constraint is not marketing guidance — it is the same boundary
@@ -90,6 +96,7 @@
  {:yakuwari/id :net-babiniku/supporter
   :yakuwari/business :net-babiniku
   :yakuwari/project "network-awai/net-babiniku"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer users, and escalate anything that suggests a user believes the
    character is human. That escalation is not a support nicety; it is the

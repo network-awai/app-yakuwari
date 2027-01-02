@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 import {
   NETWORK_EFFECT_HOMOPHILY_DISCOUNT_FLOOR,
@@ -7,12 +10,16 @@ import {
 } from "./constants.mts";
 import {
   AUTHORITY_INVARIANTS,
+  CONTRACT_DEFAULT_PROVENANCE,
   COORDINATION_OVERHEAD_SCENARIO_REF,
   DEFAULT_MOYOSHI_CONTRACT_SHAPE,
   MOYOSHI_ADR,
   MOYOSHI_BINDING_MODE,
   WAKUWAKU_KIZUNA_SCHEMA,
   WAKUWAKU_MOTIF_BINDINGS,
+  WAKUWAKU_WAVE3_BOT_ITEM,
+  WAKUWAKU_WAVE3_HANDAN_SCOPE,
+  WAKUWAKU_WAVE3_ISSUE,
   evaluateWakuwakuOrgAudit,
   evaluateYakuwariKizunaRole,
   type YakuwariKizunaRoleInput,
@@ -201,6 +208,21 @@ describe("wakuwaku-kizuna-org / app-moyoshi contract binding for app-yakuwari (A
     assert.equal(audit1.auditDigest, audit2.auditDigest);
     assert.match(audit1.auditDigest, /^[0-9a-f]{64}$/);
     assert.equal(audit1.businessesEdnHasWellbecomingPolicy, true);
+    assert.equal(audit1.businessesEdnHasWakuwakuContract, true);
+    assert.equal(audit1.issue, WAKUWAKU_WAVE3_ISSUE);
+    assert.equal(audit1.botItem, WAKUWAKU_WAVE3_BOT_ITEM);
+    assert.equal(audit1.handanScope, WAKUWAKU_WAVE3_HANDAN_SCOPE);
+    assert.deepEqual(audit1.ednContractDefaults, {
+      settleWindowDays: 14,
+      settleWindowDefaultSource: CONTRACT_DEFAULT_PROVENANCE,
+      coordinationOverheadPerActive: 0.18,
+      coordinationOverheadDefaultSource: CONTRACT_DEFAULT_PROVENANCE,
+      provenance: CONTRACT_DEFAULT_PROVENANCE,
+      empiricalPrimaryMeasurement: false,
+      proposalOnly: true,
+      grantsAuthority: false,
+      dataEqualsAuthority: false,
+    });
     assert.equal(audit1.upstreamContracts.moyoshiContract.bindingMode, "contract-bound-local-only");
     assert.equal(audit1.upstreamContracts.moyoshiContract.liveCrossRepoRpc, false);
     assert.equal(audit1.summary.totalBusinesses, 27);
@@ -220,16 +242,43 @@ describe("wakuwaku-kizuna-org / app-moyoshi contract binding for app-yakuwari (A
     assert.equal(audit1.summary.businessDecompositionCounts["role-decomposed-program"], 3);
     assert.equal(audit1.summary.businessDecompositionCounts["analysis-only-corpus"], 1);
 
-    // Honest gap verification:
-    // - 6 startup businesses' authored marketer/supporter omit policy ref (12 roles)
-    assert.equal(audit1.summary.gapCounts["missing-policy-ref-on-authored-growth-support"], 12);
-    // - mangaka (5) + yukkuri (4) stewards omit policy ref (9 roles)
-    assert.equal(audit1.summary.gapCounts["missing-policy-ref-on-creative-steward"], 9);
-    // - club-shinshi cast-member & producer carry :content.publish :autonomous (2 roles)
+    // Wave 3 (AWAI-5198) target closure verification: 18/39 -> 39/39 bound
+    assert.equal(audit1.summary.totalGrowthSupportOrStewardRoles, 39);
+    assert.equal(audit1.summary.totalGrowthSupportOrStewardPolicyRefBound, 39);
+    assert.equal(audit1.summary.totalPolicyRefBoundAuthored, 36);
+    assert.equal(audit1.summary.totalPolicyRefBoundEffective, 41);
+
+    assert.equal(audit1.summary.gapCounts["missing-policy-ref-on-authored-growth-support"] ?? 0, 0);
+    assert.equal(audit1.summary.gapCounts["missing-policy-ref-on-creative-steward"] ?? 0, 0);
+    assert.equal(audit1.summary.gapCounts["missing-edn-moyoshi-decay-window"] ?? 0, 0);
+    assert.equal(audit1.summary.gapCounts["missing-edn-coordination-overhead"] ?? 0, 0);
+
+    // Explicitly preserved ADR-2608291800 exceptions on club-shinshi (2 roles)
     assert.equal(audit1.summary.gapCounts["autonomous-publish-capability"], 2);
-    // - EDN-level moyoshi decay window & coordination overhead remain OSDK-layer
-    assert.equal(audit1.summary.gapCounts["missing-edn-moyoshi-decay-window"], 1);
-    assert.equal(audit1.summary.gapCounts["missing-edn-coordination-overhead"], 1);
+    const autoPubRoles = audit1.gaps
+      .filter((g) => g.code === "autonomous-publish-capability")
+      .map((g) => g.roleKey)
+      .sort();
+    assert.deepEqual(autoPubRoles, ["club-shinshi/cast-member", "club-shinshi/producer"]);
+  });
+
+  it("flags missing EDN contract defaults fail-closed when omitted from businesses.edn", () => {
+    const repoRoot = join(import.meta.dirname, "..");
+    const tmpRoot = mkdtempSync(join(tmpdir(), "yakuwari-audit-neg-"));
+    try {
+      cpSync(join(repoRoot, "workforce.edn"), join(tmpRoot, "workforce.edn"));
+      cpSync(join(repoRoot, "yakuwari"), join(tmpRoot, "yakuwari"), { recursive: true });
+      const bizRaw = readFileSync(join(repoRoot, "businesses.edn"), "utf8");
+      const stripped = bizRaw
+        .replace(/:settle-window-days\s+14/, "")
+        .replace(/:coordination-overhead-per-active\s+0\.18/, "");
+      writeFileSync(join(tmpRoot, "businesses.edn"), stripped, "utf8");
+      const negAudit = evaluateWakuwakuOrgAudit(tmpRoot);
+      assert.equal(negAudit.summary.gapCounts["missing-edn-moyoshi-decay-window"], 1);
+      assert.equal(negAudit.summary.gapCounts["missing-edn-coordination-overhead"], 1);
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 
   it("flags unmapped roles and autonomous publish capabilities honestly as warnings", () => {

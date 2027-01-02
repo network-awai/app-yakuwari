@@ -46,9 +46,14 @@ export const WAKUWAKU_KIZUNA_SCHEMA = "awai.wakuwaku-yakuwari-kizuna.osdk.v1" as
 export const WAKUWAKU_ORG_UPSTREAM_SCHEMA = "awai.wakuwaku-org-design.osdk.v1" as const;
 export const WAKUWAKU_ORG_UPSTREAM_PR = "network-awai/network-awai-apex#739" as const;
 export const WAKUWAKU_YAKUWARI_ISSUE = "AWAI-5197" as const;
+export const WAKUWAKU_WAVE3_ISSUE = "AWAI-5198" as const;
 export const WAKUWAKU_PARENT_ISSUE = "AWAI-5196" as const;
 export const WAKUWAKU_BOT_ITEM = 1849 as const;
+export const WAKUWAKU_WAVE3_BOT_ITEM = 1850 as const;
 export const WAKUWAKU_HANDAN_SCOPE = "codex:AWAI-5197" as const;
+export const WAKUWAKU_WAVE3_HANDAN_SCOPE = "codex:AWAI-5198" as const;
+export const CONTRACT_DEFAULT_PROVENANCE =
+  "contract-default-from-AWAI-5196-and-ADR-2606272100" as const;
 
 export const MOYOSHI_ADR = "ADR-2606272100" as const;
 export const MOYOSHI_REPO = "network-awai/app-moyoshi" as const;
@@ -725,6 +730,12 @@ function kwName(kw: EdnKeyword): string {
 function asString(v: EdnValue | undefined): string | null {
   return typeof v === "string" ? v : null;
 }
+function asNumber(v: EdnValue | undefined): number | null {
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+function asBoolean(v: EdnValue | undefined): boolean | null {
+  return typeof v === "boolean" ? v : null;
+}
 function asKeywordValue(v: EdnValue | undefined): string | null {
   return isKeyword(v) ? v.value : null;
 }
@@ -939,13 +950,26 @@ export interface WakuwakuAuditGap {
   readonly detail: string;
 }
 
+export interface EdnContractDefaultsSummary {
+  readonly settleWindowDays: number | null;
+  readonly settleWindowDefaultSource: string | null;
+  readonly coordinationOverheadPerActive: number | null;
+  readonly coordinationOverheadDefaultSource: string | null;
+  readonly provenance: string | null;
+  readonly empiricalPrimaryMeasurement: boolean | null;
+  readonly proposalOnly: boolean | null;
+  readonly grantsAuthority: boolean | null;
+  readonly dataEqualsAuthority: boolean | null;
+}
+
 export interface WakuwakuOrgAuditReport {
   readonly schema: typeof WAKUWAKU_KIZUNA_SCHEMA;
   readonly repo: typeof REPO_FULL_NAME;
-  readonly issue: typeof WAKUWAKU_YAKUWARI_ISSUE;
-  readonly parentIssue: typeof WAKUWAKU_PARENT_ISSUE;
-  readonly botItem: typeof WAKUWAKU_BOT_ITEM;
-  readonly handanScope: typeof WAKUWAKU_HANDAN_SCOPE;
+  readonly issue: typeof WAKUWAKU_WAVE3_ISSUE;
+  readonly parentIssue: typeof WAKUWAKU_YAKUWARI_ISSUE;
+  readonly ledger: typeof WAKUWAKU_PARENT_ISSUE;
+  readonly botItem: typeof WAKUWAKU_WAVE3_BOT_ITEM;
+  readonly handanScope: typeof WAKUWAKU_WAVE3_HANDAN_SCOPE;
   readonly upstreamContracts: {
     readonly wellbecomingNetworkEffect: typeof WELLBECOMING_NETWORK_EFFECT_SCHEMA;
     readonly wellbecomingIssue: typeof WELLBECOMING_NETWORK_EFFECT_ISSUE;
@@ -956,6 +980,8 @@ export interface WakuwakuOrgAuditReport {
   };
   readonly authorityInvariants: typeof AUTHORITY_INVARIANTS;
   readonly businessesEdnHasWellbecomingPolicy: boolean;
+  readonly businessesEdnHasWakuwakuContract: boolean;
+  readonly ednContractDefaults: EdnContractDefaultsSummary;
   readonly summary: {
     readonly totalBusinesses: number;
     readonly totalDeclaredRoles: number;
@@ -1021,6 +1047,45 @@ export function evaluateWakuwakuOrgAudit(
 
   const businessesEdnHasWellbecomingPolicy =
     ednGet(businessesEdn, "awai.businesses/wellbecoming-network-effect") !== undefined;
+
+  const rawWakuwakuContract = ednGet(businessesEdn, "awai.businesses/wakuwaku-kizuna-contract");
+  const businessesEdnHasWakuwakuContract = isEdnMap(rawWakuwakuContract);
+  const rawMoyoshiContract = businessesEdnHasWakuwakuContract
+    ? ednGet(rawWakuwakuContract, "moyoshi-contract")
+    : undefined;
+  const rawCoordOverhead = businessesEdnHasWakuwakuContract
+    ? ednGet(rawWakuwakuContract, "coordination-overhead")
+    : undefined;
+
+  const ednContractDefaults: EdnContractDefaultsSummary = {
+    settleWindowDays: isEdnMap(rawMoyoshiContract)
+      ? asNumber(ednGet(rawMoyoshiContract, "settle-window-days"))
+      : null,
+    settleWindowDefaultSource: isEdnMap(rawMoyoshiContract)
+      ? asString(ednGet(rawMoyoshiContract, "default-source"))
+      : null,
+    coordinationOverheadPerActive: isEdnMap(rawCoordOverhead)
+      ? asNumber(ednGet(rawCoordOverhead, "coordination-overhead-per-active"))
+      : null,
+    coordinationOverheadDefaultSource: isEdnMap(rawCoordOverhead)
+      ? asString(ednGet(rawCoordOverhead, "default-source"))
+      : null,
+    provenance: businessesEdnHasWakuwakuContract
+      ? asString(ednGet(rawWakuwakuContract, "provenance"))
+      : null,
+    empiricalPrimaryMeasurement: businessesEdnHasWakuwakuContract
+      ? asBoolean(ednGet(rawWakuwakuContract, "empirical-primary-measurement"))
+      : null,
+    proposalOnly: businessesEdnHasWakuwakuContract
+      ? asBoolean(ednGet(rawWakuwakuContract, "proposal-only"))
+      : null,
+    grantsAuthority: businessesEdnHasWakuwakuContract
+      ? asBoolean(ednGet(rawWakuwakuContract, "grants-authority"))
+      : null,
+    dataEqualsAuthority: businessesEdnHasWakuwakuContract
+      ? asBoolean(ednGet(rawWakuwakuContract, "data-equals-authority"))
+      : null,
+  };
 
   const templatesMap = new Map<string, EdnMap>();
   const rawTemplates = ednGet(workforceEdn, "awai.workforce/templates");
@@ -1273,25 +1338,71 @@ export function evaluateWakuwakuOrgAudit(
     });
   }
 
-  // Repo-wide contract gap: EDN files do not yet encode moyoshi settleWindowDays
-  // or AWAI-5196 coordinationOverheadPerActive directly; they remain OSDK-layer.
-  allGaps.push({
-    code: "missing-edn-moyoshi-decay-window",
-    businessId: "*",
-    roleKey: null,
-    detail:
-      "yakuwari/*.edn and businesses.edn do not yet encode app-moyoshi ADR-2606272100 settleWindowDays / decayWindowDays; enforced at OSDK policy layer (contract-bound-local-only).",
-  });
-  incrementCount(gapCounts, "missing-edn-moyoshi-decay-window");
+  // Repo-wide contract checks: verify businesses.edn encodes moyoshi
+  // settle-window-days and AWAI-5196 coordination-overhead-per-active with
+  // matching contract defaults and honest epistemic/authority invariants.
+  if (ednContractDefaults.settleWindowDays === null) {
+    allGaps.push({
+      code: "missing-edn-moyoshi-decay-window",
+      businessId: "*",
+      roleKey: null,
+      detail:
+        "businesses.edn :awai.businesses/wakuwaku-kizuna-contract :moyoshi-contract :settle-window-days is missing; enforced only at OSDK policy layer.",
+    });
+    incrementCount(gapCounts, "missing-edn-moyoshi-decay-window");
+  } else if (
+    !Number.isInteger(ednContractDefaults.settleWindowDays) ||
+    ednContractDefaults.settleWindowDays !== MOYOSHI_CONTRACT_DEFAULT_SETTLE_WINDOW_DAYS ||
+    ednContractDefaults.settleWindowDefaultSource !== CONTRACT_DEFAULT_PROVENANCE
+  ) {
+    allGaps.push({
+      code: "invalid-edn-moyoshi-decay-window",
+      businessId: "*",
+      roleKey: null,
+      detail: `businesses.edn settle-window-days (${String(ednContractDefaults.settleWindowDays)}) or default-source (${String(ednContractDefaults.settleWindowDefaultSource)}) disagrees with contract default ${MOYOSHI_CONTRACT_DEFAULT_SETTLE_WINDOW_DAYS} (${CONTRACT_DEFAULT_PROVENANCE}).`,
+    });
+    incrementCount(gapCounts, "invalid-edn-moyoshi-decay-window");
+  }
 
-  allGaps.push({
-    code: "missing-edn-coordination-overhead",
-    businessId: "*",
-    roleKey: null,
-    detail:
-      "yakuwari/*.edn and businesses.edn do not yet encode AWAI-5196 coordinationOverheadPerActive; enforced at OSDK policy layer.",
-  });
-  incrementCount(gapCounts, "missing-edn-coordination-overhead");
+  if (ednContractDefaults.coordinationOverheadPerActive === null) {
+    allGaps.push({
+      code: "missing-edn-coordination-overhead",
+      businessId: "*",
+      roleKey: null,
+      detail:
+        "businesses.edn :awai.businesses/wakuwaku-kizuna-contract :coordination-overhead :coordination-overhead-per-active is missing; enforced only at OSDK policy layer.",
+    });
+    incrementCount(gapCounts, "missing-edn-coordination-overhead");
+  } else if (
+    ednContractDefaults.coordinationOverheadPerActive !== COORDINATION_OVERHEAD_SCENARIO_REF ||
+    ednContractDefaults.coordinationOverheadDefaultSource !== CONTRACT_DEFAULT_PROVENANCE
+  ) {
+    allGaps.push({
+      code: "invalid-edn-coordination-overhead",
+      businessId: "*",
+      roleKey: null,
+      detail: `businesses.edn coordination-overhead-per-active (${String(ednContractDefaults.coordinationOverheadPerActive)}) or default-source (${String(ednContractDefaults.coordinationOverheadDefaultSource)}) disagrees with contract default ${COORDINATION_OVERHEAD_SCENARIO_REF} (${CONTRACT_DEFAULT_PROVENANCE}).`,
+    });
+    incrementCount(gapCounts, "invalid-edn-coordination-overhead");
+  }
+
+  if (
+    businessesEdnHasWakuwakuContract &&
+    (ednContractDefaults.provenance !== CONTRACT_DEFAULT_PROVENANCE ||
+      ednContractDefaults.empiricalPrimaryMeasurement !== false ||
+      ednContractDefaults.proposalOnly !== true ||
+      ednContractDefaults.grantsAuthority !== false ||
+      ednContractDefaults.dataEqualsAuthority !== false)
+  ) {
+    allGaps.push({
+      code: "invalid-edn-contract-invariants",
+      businessId: "*",
+      roleKey: null,
+      detail:
+        "businesses.edn :awai.businesses/wakuwaku-kizuna-contract must declare provenance=contract-default-from-AWAI-5196-and-ADR-2606272100, empirical-primary-measurement=false, proposal-only=true, grants-authority=false, data-equals-authority=false.",
+    });
+    incrementCount(gapCounts, "invalid-edn-contract-invariants");
+  }
 
   auditedBusinesses.sort((a, b) => a.businessId.localeCompare(b.businessId));
   auditedRoles.sort((a, b) => a.roleKey.localeCompare(b.roleKey));
@@ -1304,10 +1415,11 @@ export function evaluateWakuwakuOrgAudit(
   const reportWithoutDigest = {
     schema: WAKUWAKU_KIZUNA_SCHEMA,
     repo: REPO_FULL_NAME,
-    issue: WAKUWAKU_YAKUWARI_ISSUE,
-    parentIssue: WAKUWAKU_PARENT_ISSUE,
-    botItem: WAKUWAKU_BOT_ITEM,
-    handanScope: WAKUWAKU_HANDAN_SCOPE,
+    issue: WAKUWAKU_WAVE3_ISSUE,
+    parentIssue: WAKUWAKU_YAKUWARI_ISSUE,
+    ledger: WAKUWAKU_PARENT_ISSUE,
+    botItem: WAKUWAKU_WAVE3_BOT_ITEM,
+    handanScope: WAKUWAKU_WAVE3_HANDAN_SCOPE,
     upstreamContracts: {
       wellbecomingNetworkEffect: WELLBECOMING_NETWORK_EFFECT_SCHEMA,
       wellbecomingIssue: WELLBECOMING_NETWORK_EFFECT_ISSUE,
@@ -1318,6 +1430,8 @@ export function evaluateWakuwakuOrgAudit(
     },
     authorityInvariants: AUTHORITY_INVARIANTS,
     businessesEdnHasWellbecomingPolicy,
+    businessesEdnHasWakuwakuContract,
+    ednContractDefaults,
     summary: {
       totalBusinesses: auditedBusinesses.length,
       totalDeclaredRoles,

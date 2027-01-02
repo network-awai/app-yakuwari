@@ -13,6 +13,11 @@
 ;;
 ;; Roles not authored here (product-manager, qa, designer, financial-chief)
 ;; expand from workforce.edn templates with this business's name and focus.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged, incl. marketer :content.publish :approval-required).
 
 [{:yakuwari/id :oppai-fans/director
   :yakuwari/business :oppai-fans
@@ -67,6 +72,7 @@
  {:yakuwari/id :oppai-fans/marketer
   :yakuwari/business :oppai-fans
   :yakuwari/project "network-awai/net-oppai-gen"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make an adult product findable by adults without ever implying it does
    what it refuses to do: no 'swap any face', no minors, no real-person
@@ -87,6 +93,7 @@
  {:yakuwari/id :oppai-fans/supporter
   :yakuwari/business :oppai-fans
   :yakuwari/project "network-awai/net-oppai-gen"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer the people using it, and escalate three things the moment they
    appear: any sign a third party's face was enrolled, any output that

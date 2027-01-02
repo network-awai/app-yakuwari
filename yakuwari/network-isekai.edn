@@ -14,6 +14,11 @@
 ;; (:autonomous / :voice-required / :approval-required / :blocked). An
 ;; unlisted capability is :blocked — permission must not arrive by omission.
 ;; fleet.edn's :capability-ceiling can only narrow what is written here.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged).
 
 [{:yakuwari/id :network-isekai/director
   :yakuwari/business :network-isekai
@@ -82,6 +87,7 @@
  {:yakuwari/id :network-isekai/marketer
   :yakuwari/business :network-isekai
   :yakuwari/project "network-awai/network-isekai"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make it findable by people who would fork a game if they knew this
    existed. Every claim must point at a game anyone can open — the repo and
@@ -101,6 +107,7 @@
  {:yakuwari/id :network-isekai/supporter
   :yakuwari/business :network-isekai
   :yakuwari/project "network-awai/network-isekai"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer the people already making games here, and turn each recurring
    question into either a fix or a document so it stops recurring."

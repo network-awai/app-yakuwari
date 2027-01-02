@@ -40,6 +40,41 @@
    :lock-in-exit-barrier "forbidden (ADR-2608090200)"
    :population-ranking "forbidden (ADR-2611071400, G8)"
    :wellbecoming-score-coupling "forbidden (ADR-2611071400, G8)"}}
+ ;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196, Bot Item 1850):
+ ;; Contract-shape defaults for wakuwaku-kizuna-org and app-moyoshi
+ ;; (ADR-2606272100, contract-bound-local-only; zero live cross-repo RPC).
+ ;; Kept as a top-level metadata map (outside closed role-map keys) so
+ ;; awai.registry and AWAI-4555 #25 stay intact. Values are tagged explicitly
+ ;; as contract-default-from-AWAI-5196-and-ADR-2606272100 (NOT empirical
+ ;; primary measurements). Data != Authority.
+ :awai.businesses/wakuwaku-kizuna-contract
+ {:schema "awai.wakuwaku-yakuwari-kizuna.osdk.v1"
+  :wave 3
+  :issue "AWAI-5198"
+  :parent-issue "AWAI-5197"
+  :ledger "AWAI-5196"
+  :bot-item 1850
+  :handan-scope "codex:AWAI-5198"
+  :provenance "contract-default-from-AWAI-5196-and-ADR-2606272100"
+  :empirical-primary-measurement false
+  :proposal-only true
+  :grants-authority false
+  :data-equals-authority false
+  :moyoshi-contract
+  {:schema "com.etzhayyim.moyoshi.convening-contract.v1"
+   :adr "ADR-2606272100"
+   :source-repo "network-awai/app-moyoshi"
+   :canonical-repo "network-awai/actor-moyoshi"
+   :binding-mode "contract-bound-local-only"
+   :live-cross-repo-rpc false
+   :settle-window-days 14
+   :attendance-mint-forbidden true
+   :requires-human-host-signoff true
+   :default-source "contract-default-from-AWAI-5196-and-ADR-2606272100"}
+  :coordination-overhead
+  {:coordination-overhead-per-active 0.18
+   :default-source "contract-default-from-AWAI-5196-and-ADR-2606272100"
+   :empirical-primary-measurement false}}
  :awai.businesses/roles-vocabulary
  {:director "sets what this business is trying to do next, and is the party outward correspondence reaches"
   :engineer "changes the product; proposes patches, never merges them"

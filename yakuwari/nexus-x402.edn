@@ -13,6 +13,11 @@
 ;; This is also where the fleet's own safety floor is least abstract: no role
 ;; here may buy, sell, transfer, convert or trade funds, whatever its business
 ;; reason. Verification is reading a chain; settlement is someone else's key.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged, incl. :funds.move :blocked).
 
 [{:yakuwari/id :nexus-x402/director
   :yakuwari/business :nexus-x402
@@ -92,6 +97,7 @@
  {:yakuwari/id :nexus-x402/marketer
   :yakuwari/business :nexus-x402
   :yakuwari/project "network-awai/nexus-x402"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make the case to developers that an open, live, keyless facilitator beats
    a closed waitlist. The comparison is the pitch, so every claim about
@@ -110,6 +116,7 @@
  {:yakuwari/id :nexus-x402/supporter
   :yakuwari/business :nexus-x402
   :yakuwari/project "network-awai/nexus-x402"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer sellers, and treat a payment that verified wrongly in either
    direction as an incident. A seller who was not paid and a customer who was

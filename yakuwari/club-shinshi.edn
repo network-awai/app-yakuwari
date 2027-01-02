@@ -8,6 +8,12 @@
 ;; (club-shinshi-actor-shinshi, club-shinshi-actor-magatama) are siblings.
 ;; Those actors are in-app behaviour, NOT roles — a role here proposes work
 ;; on the repos, it does not replace the governor inside the product.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): marketer and supporter
+;; bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged). cast-member and producer keep their documented
+;; :content.publish :autonomous exceptions per root ADR-2608291800.
 
 [{:yakuwari/id :club-shinshi/director
   :yakuwari/business :club-shinshi
@@ -95,6 +101,7 @@
  {:yakuwari/id :club-shinshi/marketer
   :yakuwari/business :club-shinshi
   :yakuwari/project "network-awai/club-shinshi"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Make the club legible to people who would want it, without describing it
    as something it is not. Claims about exclusivity are claims about other
@@ -111,6 +118,7 @@
  {:yakuwari/id :club-shinshi/supporter
   :yakuwari/business :club-shinshi
   :yakuwari/project "network-awai/club-shinshi"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Answer members. A membership business's support queue is its retention
    mechanism, so a slow answer here costs a member rather than a ticket."

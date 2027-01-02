@@ -12,10 +12,17 @@
 ;; inherit that, and their objectives say so. A steward reporting on a
 ;; channel with no published episodes should say it has none — not produce a
 ;; growth analysis of nothing.
+;;
+;; AWAI-5198 (Wave 3, parent AWAI-5197 / AWAI-5196): all 4 channel stewards
+;; below bind to awai.wellbecoming-network-effect.osdk.v1 via
+;; :yakuwari/network-effect-policy-ref (Data != Authority; existing
+;; :capabilities unchanged, incl. channel-truecrime :content.publish
+;; :approval-required).
 
 [{:yakuwari/id :yukkuri/channel-cyber
   :yakuwari/business :yukkuri
   :yakuwari/project "cloud-itonami/yukkuri"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Run ゆっくりサイバーch — the only channel this repo's own data calls mature,
    and the only one with a real YouTube presence (UCTisE2aPQp3i8i6JUVIUoiw).
@@ -42,6 +49,7 @@
  {:yakuwari/id :yukkuri/channel-anime
   :yakuwari/business :yukkuri
   :yakuwari/project "cloud-itonami/yukkuri"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Run Anime Theory ch. Its compliance boundary is the tightest in the repo
    and is written into the content data itself: commentary and criticism plus
@@ -68,6 +76,7 @@
  {:yakuwari/id :yukkuri/channel-truecrime
   :yakuwari/business :yukkuri
   :yakuwari/project "cloud-itonami/yukkuri"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Run True Crime ch — the channel whose subjects are REAL PEOPLE, which
    makes it categorically unlike the other three. Victims, the accused and
@@ -95,6 +104,7 @@
  {:yakuwari/id :yukkuri/channel-pachinko
   :yakuwari/business :yukkuri
   :yakuwari/project "cloud-itonami/yukkuri"
+  :yakuwari/network-effect-policy-ref "awai.wellbecoming-network-effect.osdk.v1"
   :yakuwari/objective
   "Run ゆっくりパチンコ・パチスロch. Gambling content carries platform
    restrictions and an age boundary that the other three channels do not,
